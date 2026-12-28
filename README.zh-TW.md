@@ -6,7 +6,7 @@
 
 - **線上展示站（支援 繁中 / EN 切換）**：https://k1300r-3d.pages.dev
 - **互動 3D 爆炸圖檢視器**：https://k1300r-3d.pages.dev/viewer
-- **GitHub Repository**：https://github.com/ncslsa/k1300r-3d
+- **GitHub Repository**：https://github.com/ncslsa/moto-3d-exploded
 
 ---
 

@@ -6,7 +6,7 @@ A **zero-cost** custom 3D exploded-view showcase and reusable workflow template 
 
 - **Live Site (EN / 繁中 toggle)**: https://k1300r-3d.pages.dev
 - **Interactive 3D Viewer**: https://k1300r-3d.pages.dev/viewer
-- **Repository**: https://github.com/ncslsa/k1300r-3d
+- **Repository**: https://github.com/ncslsa/moto-3d-exploded
 
 ---
 
