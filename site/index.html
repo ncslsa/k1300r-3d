@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BMW K1300R (K43) 實車 3D 爆炸圖｜10 秒影片 × 互動模型 × RealOEM 11 碼料號</title>
+<meta name="description" content="客製 BMW K1300R（深灰綠烤漆、Two Brothers 兄弟管、碳纖下導流、BMW Sport 可拆雙側箱、K1300R 紅牌）3D 爆炸分解展示，含 10 秒 360° 旋轉影片、63 件互動 WebGL2 爆炸圖與 56 組驗證 RealOEM 11 碼原廠料號。" />
+<style>
+  :root {
+    --bg: #0c1017;
+    --card: #141a24;
+    --card-hover: #1a2230;
+    --border: #253042;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-dark: #082f49;
+    --green: #34d399;
+    --red: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 20px 16px 48px; }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); flex-shrink: 0; }
+  h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.01em; }
+  .subtitle { font-size: 0.8rem; color: var(--muted); }
+  .header-right { display: flex; align-items: center; gap: 10px; }
+  .lang-switch {
+    display: inline-flex; align-items: center; padding: 3px; border-radius: 8px;
+    background: #141a24; border: 1px solid #334155;
+  }
+  .lang-btn {
+    border: none; background: transparent; color: #cbd5e1; font-size: 0.78rem; font-weight: 600;
+    padding: 4px 10px; border-radius: 6px; cursor: pointer; transition: background .15s, color .15s;
+  }
+  .lang-btn:hover { color: #f8fafc; }
+  .lang-btn.active { background: var(--accent); color: var(--accent-dark); }
+  .plate {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: linear-gradient(180deg, #dc2626, #991b1b);
+    color: #fff; font-weight: 800; font-size: 0.78rem; letter-spacing: 0.08em;
+    padding: 4px 10px; border-radius: 6px; border: 2px solid #f8fafc;
+    box-shadow: 0 2px 8px rgba(220,38,38,0.35);
+  }
+  .hero {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; box-shadow: 0 12px 36px rgba(0,0,0,0.45);
+  }
+  .video-box { position: relative; background: #000; aspect-ratio: 16 / 9; }
+  video { width: 100%; height: 100%; display: block; object-fit: contain; }
+  .hero-bar {
+    padding: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .hero-bar .meta { font-size: 0.85rem; color: var(--muted); }
+  .hero-bar .meta strong { color: var(--text); }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 10px 16px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+    text-decoration: none; border: 1px solid var(--border); transition: transform .15s, opacity .15s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--accent); color: var(--accent-dark); border-color: var(--accent); }
+  .btn-secondary { background: #1e293b; color: var(--text); }
+  .btn:hover { opacity: 0.9; }
+  .specs {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px; margin-top: 18px;
+  }
+  .spec-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+  }
+  .spec-card .k { font-size: 0.75rem; color: var(--muted); }
+  .spec-card .v { font-size: 1.05rem; font-weight: 700; margin-top: 2px; color: var(--text); }
+  .spec-card .d { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
+  h2 { font-size: 1rem; font-weight: 700; margin: 28px 0 12px; display: flex; align-items: center; gap: 8px; }
+  .gallery {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;
+  }
+  .shot {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    text-decoration: none; color: inherit; transition: border-color .15s;
+  }
+  .shot:hover { border-color: var(--accent); }
+  .shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+  .shot .cap { padding: 10px 12px; font-size: 0.82rem; color: var(--muted); }
+  .shot .cap strong { color: var(--text); display: block; font-size: 0.86rem; }
+  .downloads {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px;
+  }
+  .dl-item {
+    display: flex; flex-direction: column; gap: 4px; padding: 14px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    text-decoration: none; color: var(--text); transition: background .15s, border-color .15s;
+  }
+  .dl-item:hover { background: var(--card-hover); border-color: var(--accent); }
+  .dl-item span.title { font-weight: 600; font-size: 0.9rem; color: var(--accent); }
+  .dl-item span.info { font-size: 0.78rem; color: var(--muted); }
+  footer {
+    margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border);
+    font-size: 0.76rem; color: var(--muted); text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <span class="dot"></span>
+      <div>
+        <h1 data-i18n="title">BMW K1300R (K43) 實車 3D 爆炸圖</h1>
+        <div class="subtitle" data-i18n="subtitle">深灰綠金屬烤漆 · Two Brothers 兄弟管 · 碳纖套件 · 可拆雙側箱</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn active" data-lang="zh">繁中</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <span class="plate">K1300R</span>
+    </div>
+  </header>
+
+  <!-- Hero 10-second mobile-friendly MP4 video -->
+  <section class="hero">
+    <div class="video-box">
+      <video src="./bmw_k1300r_v2_360_explode_10s.mp4" poster="./v2_01_naked_34.jpg"
+             controls playsinline autoplay loop muted preload="metadata"></video>
+    </div>
+    <div class="hero-bar">
+      <div class="meta">
+        <strong data-i18n="heroStrong">10 秒 360° 分解＋結合展示影片</strong><span data-i18n="heroMeta">（手機直接播放・H.264 MP4）</span>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary js-viewer-link" href="./viewer.html" data-i18n="btnViewer">開啟互動 3D 爆炸圖</a>
+        <a class="btn btn-secondary" href="./bmw_k1300r_v2_360_explode_10s.mp4" download data-i18n="btnMp4">下載 MP4</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specs Strip -->
+  <section class="specs">
+    <div class="spec-card">
+      <div class="k" data-i18n="s1k">獨立可拆模組</div>
+      <div class="v" data-i18n="s1v">63 組機構</div>
+      <div class="d" data-i18n="s1d">含 BMW Sport 可拆雙側箱（街車／旅行切換）</div>
+    </div>
+    <div class="spec-card">
+      <div class="k" data-i18n="s2k">55° 直列四缸引擎</div>
+      <div class="v" data-i18n="s2v">20 件內部拆解</div>
+      <div class="d" data-i18n="s2d">節氣門、考耳、雙凸輪軸、卡匣變速箱、銅線定子</div>
+    </div>
+    <div class="spec-card">
+      <div class="k" data-i18n="s3k">BMW RealOEM</div>
+      <div class="v" data-i18n="s3v">56 / 63 驗證料號</div>
+      <div class="d" data-i18n="s3d">內建搜尋清冊與一鍵複製 11 碼原廠料號</div>
+    </div>
+    <div class="spec-card">
+      <div class="k" data-i18n="s4k">標準 3D 檔案</div>
+      <div class="v" data-i18n="s4v">GLB 6.7 MB</div>
+      <div class="d" data-i18n="s4d">含打包 PBR 貼圖與完整分件名稱</div>
+    </div>
+  </section>
+
+  <!-- Studio Render Gallery -->
+  <h2 data-i18n="galleryTitle">Blender Cycles 攝影棚多角度檢核圖</h2>
+  <section class="gallery">
+    <a class="shot" href="./v2_01_naked_34.jpg" target="_blank" rel="noopener">
+      <img src="./v2_01_naked_34.jpg" alt="拆側箱街車右前 45 度" data-i18n-alt="g1t" loading="lazy" />
+      <div class="cap"><strong data-i18n="g1t">拆側箱街車模式（右前 45°）</strong><span data-i18n="g1d">完整呈現兄弟管、碳纖下導流與雙眼大燈</span></div>
+    </a>
+    <a class="shot" href="./v2_02_touring_panniers.jpg" target="_blank" rel="noopener">
+      <img src="./v2_02_touring_panniers.jpg" alt="掛載雙側箱旅行版" data-i18n-alt="g2t" loading="lazy" />
+      <div class="cap"><strong data-i18n="g2t">掛載雙側箱旅行模式</strong><span data-i18n="g2d">BMW Sport 伸縮側箱與弧形防撞樑</span></div>
+    </a>
+    <a class="shot" href="./v2_03_left_rear_plate.jpg" target="_blank" rel="noopener">
+      <img src="./v2_03_left_rear_plate.jpg" alt="左側單搖臂與紅牌 K1300R" data-i18n-alt="g3t" loading="lazy" />
+      <div class="cap"><strong data-i18n="g3t">左側 Paralever 單搖臂＋K1300R 紅牌</strong><span data-i18n="g3d">中空 10 輻旋風輪框與無遮擋車牌</span></div>
+    </a>
+    <a class="shot" href="./v2_04_exploded_full.jpg" target="_blank" rel="noopener">
+      <img src="./v2_04_exploded_full.jpg" alt="63 件整車 3D 爆炸圖" data-i18n-alt="g4t" loading="lazy" />
+      <div class="cap"><strong data-i18n="g4t">63 件整車 3D 爆炸圖</strong><span data-i18n="g4d">外殼、懸吊、排氣、雙側箱與引擎同步展開</span></div>
+    </a>
+    <a class="shot" href="./v2_05_exploded_engine_20parts.jpg" target="_blank" rel="noopener">
+      <img src="./v2_05_exploded_engine_20parts.jpg" alt="20 件直列四缸引擎爆炸圖" data-i18n-alt="g5t" loading="lazy" />
+      <div class="cap"><strong data-i18n="g5t">20 件 55° 直列四缸引擎拆解</strong><span data-i18n="g5d">活塞、曲軸、6 速變速箱、離合器與銅線定子</span></div>
+    </a>
+  </section>
+
+  <!-- Direct File Downloads -->
+  <h2 data-i18n="dlTitle">檔案下載與互動檢視</h2>
+  <section class="downloads">
+    <a class="dl-item js-viewer-link" href="./viewer.html">
+      <span class="title" data-i18n="d1t">🚀 互動 3D 爆炸圖網頁</span>
+      <span class="info" data-i18n="d1d">WebGL2 即時旋轉 · 點擊零件查 11 碼料號</span>
+    </a>
+    <a class="dl-item" href="./bmw_k1300r_v2_360_explode_10s.mp4" download>
+      <span class="title" data-i18n="d2t">🎬 10 秒 360° 分解結合影片</span>
+      <span class="info" data-i18n="d2d">MP4 (H.264 / 30fps / 7.6 MB)</span>
+    </a>
+    <a class="dl-item" href="./bmw_k1300r_v2_exploded.glb" download>
+      <span class="title" data-i18n="d3t">🧊 3D 模型原始檔 (.glb)</span>
+      <span class="info" data-i18n="d3d">63 分件 · 內嵌貼圖與料號 (6.7 MB)</span>
+    </a>
+    <a class="dl-item" href="./k1300r_realoem_parts.json" target="_blank" rel="noopener">
+      <span class="title" data-i18n="d4t">📋 RealOEM 料號清冊 (.json)</span>
+      <span class="info" data-i18n="d4d">BMW K1300R (K43) 完整 63 筆料號資料</span>
+    </a>
+  </section>
+
+  <footer data-i18n="footer">
+    BMW K1300R (K43) 客製 3D 爆炸圖展示站 · 部署於 Cloudflare Pages
+  </footer>
+</div>
+
+<script>
+(() => {
+  const I18N = {
+    zh: {
+      docTitle: 'BMW K1300R (K43) 實車 3D 爆炸圖｜10 秒影片 × 互動模型 × RealOEM 11 碼料號',
+      title: 'BMW K1300R (K43) 實車 3D 爆炸圖',
+      subtitle: '深灰綠金屬烤漆 · Two Brothers 兄弟管 · 碳纖套件 · 可拆雙側箱',
+      heroStrong: '10 秒 360° 分解＋結合展示影片',
+      heroMeta: '（手機直接播放・H.264 MP4）',
+      btnViewer: '開啟互動 3D 爆炸圖',
+      btnMp4: '下載 MP4',
+      s1k: '獨立可拆模組',
+      s1v: '63 組機構',
+      s1d: '含 BMW Sport 可拆雙側箱（街車／旅行切換）',
+      s2k: '55° 直列四缸引擎',
+      s2v: '20 件內部拆解',
+      s2d: '節氣門、考耳、雙凸輪軸、卡匣變速箱、銅線定子',
+      s3k: 'BMW RealOEM',
+      s3v: '56 / 63 驗證料號',
+      s3d: '內建搜尋清冊與一鍵複製 11 碼原廠料號',
+      s4k: '標準 3D 檔案',
+      s4v: 'GLB 6.7 MB',
+      s4d: '含打包 PBR 貼圖與完整分件名稱',
+      galleryTitle: 'Blender Cycles 攝影棚多角度檢核圖',
+      g1t: '拆側箱街車模式（右前 45°）',
+      g1d: '完整呈現兄弟管、碳纖下導流與雙眼大燈',
+      g2t: '掛載雙側箱旅行模式',
+      g2d: 'BMW Sport 伸縮側箱與弧形防撞樑',
+      g3t: '左側 Paralever 單搖臂＋K1300R 紅牌',
+      g3d: '中空 10 輻旋風輪框與無遮擋車牌',
+      g4t: '63 件整車 3D 爆炸圖',
+      g4d: '外殼、懸吊、排氣、雙側箱與引擎同步展開',
+      g5t: '20 件 55° 直列四缸引擎拆解',
+      g5d: '活塞、曲軸、6 速變速箱、離合器與銅線定子',
+      dlTitle: '檔案下載與互動檢視',
+      d1t: '🚀 互動 3D 爆炸圖網頁',
+      d1d: 'WebGL2 即時旋轉 · 點擊零件查 11 碼料號',
+      d2t: '🎬 10 秒 360° 分解結合影片',
+      d2d: 'MP4 (H.264 / 30fps / 7.6 MB)',
+      d3t: '🧊 3D 模型原始檔 (.glb)',
+      d3d: '63 分件 · 內嵌貼圖與料號 (6.7 MB)',
+      d4t: '📋 RealOEM 料號清冊 (.json)',
+      d4d: 'BMW K1300R (K43) 完整 63 筆料號資料',
+      footer: 'BMW K1300R (K43) 客製 3D 爆炸圖展示站 · 部署於 Cloudflare Pages'
+    },
+    en: {
+      docTitle: 'BMW K1300R (K43) 3D Exploded View | 10s Video × Interactive Model × RealOEM Parts',
+      title: 'BMW K1300R (K43) 3D Exploded View',
+      subtitle: 'Dark Metallic Green · Two Brothers Exhaust · Carbon Belly Pan · Removable Sport Panniers',
+      heroStrong: '10s 360° Explode & Assemble Showcase',
+      heroMeta: ' (Mobile-ready · H.264 MP4)',
+      btnViewer: 'Open Interactive 3D Viewer',
+      btnMp4: 'Download MP4',
+      s1k: 'Modular Assemblies',
+      s1v: '63 Parts',
+      s1d: 'Includes removable BMW Sport dual panniers (Street / Touring toggle)',
+      s2k: '55° Inline-4 Engine',
+      s2v: '20 Internal Parts',
+      s2d: 'Throttle bodies, stick coils, DOHC cams, cassette gearbox, copper stator',
+      s3k: 'BMW RealOEM',
+      s3v: '56 / 63 Verified OEM',
+      s3d: 'Searchable catalog with one-click 11-digit part number copy',
+      s4k: 'Standard 3D Asset',
+      s4v: 'GLB 6.7 MB',
+      s4d: 'Packed PBR textures and full named part hierarchy',
+      galleryTitle: 'Blender Cycles Studio Verification Renders',
+      g1t: 'Streetfighter Mode (Front-Right 45°)',
+      g1d: 'Two Brothers exhaust, carbon belly pan & asymmetric dual headlights',
+      g2t: 'Touring Mode (Dual Panniers Mounted)',
+      g2d: 'Expandable BMW Sport side cases and curved crash guards',
+      g3t: 'Left Paralever Swingarm & K1300R Plate',
+      g3d: 'Hollow 10-spoke wheels and unobstructed red Taiwan license plate',
+      g4t: 'Full 63-Part 3D Exploded View',
+      g4d: 'Bodywork, suspension, exhaust, panniers & engine expanded together',
+      g5t: '20-Part 55° Inline-4 Engine Cutaway',
+      g5d: 'Pistons, crankshaft, 6-speed gearbox, clutch basket & copper stator',
+      dlTitle: 'Downloads & Interactive Viewer',
+      d1t: '🚀 Interactive 3D Exploded Viewer',
+      d1d: 'Real-time WebGL2 orbit · Click any part for 11-digit RealOEM code',
+      d2t: '🎬 10s 360° Explode & Assemble Video',
+      d2d: 'MP4 (H.264 / 30fps / 7.6 MB)',
+      d3t: '🧊 Source 3D Model (.glb)',
+      d3d: '63 parts · Embedded PBR textures & OEM metadata (6.7 MB)',
+      d4t: '📋 RealOEM Parts Catalog (.json)',
+      d4d: 'Complete 63-entry BMW K1300R (K43) part number dataset',
+      footer: 'BMW K1300R (K43) Custom 3D Exploded View · Hosted on Cloudflare Pages'
+    }
+  };
+
+  function getInitialLang() {
+    const qp = new URLSearchParams(window.location.search).get('lang');
+    if (qp === 'en' || qp === 'zh') return qp;
+    try {
+      const saved = localStorage.getItem('k1300r_lang');
+      if (saved === 'en' || saved === 'zh') return saved;
+    } catch (_) {}
+    return 'zh';
+  }
+
+  function applyLang(lang) {
+    const t = I18N[lang] || I18N.zh;
+    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-Hant';
+    document.title = t.docTitle;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (t[k] !== undefined) el.textContent = t[k];
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+      const k = el.getAttribute('data-i18n-alt');
+      if (t[k] !== undefined) el.alt = t[k];
+    });
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+    document.querySelectorAll('.js-viewer-link').forEach(a => {
+      a.href = `./viewer.html?lang=${lang}`;
+    });
+    try { localStorage.setItem('k1300r_lang', lang); } catch (_) {}
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+  });
+
+  applyLang(getInitialLang());
+})();
+</script>
+</body>
+</html>

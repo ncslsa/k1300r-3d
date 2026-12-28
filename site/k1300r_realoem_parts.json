@@ -1,0 +1,654 @@
+{
+  "vehicle": {
+    "make": "BMW Motorrad",
+    "model": "K 1300 R",
+    "model_code": "K43",
+    "type_codes": [
+      "0518 (ECE)",
+      "0519 (USA)"
+    ],
+    "production_years": "2009-2016 (prod. 12/2007-07/2015)",
+    "engine": "Water-cooled 4-stroke inline-4, DOHC 16-valve finger-follower, 55-deg forward-inclined",
+    "displacement_cc": 1293,
+    "bore_x_stroke_mm": "80.0 x 64.3",
+    "compression_ratio": "13.0:1",
+    "power": "173 hp (127 kW) @ 9,250 rpm",
+    "torque": "140 Nm @ 8,250 rpm",
+    "transmission": "6-speed cassette gearbox, dry-sump lubrication, shaft drive",
+    "suspension_front": "BMW Duolever cast-aluminum wheel carrier & forged trailing arms (ESA II optional)",
+    "suspension_rear": "BMW EVO Paralever single-sided cast-aluminum swingarm with central ESA II spring strut",
+    "catalog_reference": "BMW Motorrad ETK / RealOEM / MaxBMW K1300R (K43, vid=51586) & Bob's Motorcycles K1300R Microfiche"
+  },
+  "parts": {
+    "ENG_Airbox": {
+      "oem_number": "13 71 7 705 567",
+      "oem_group": "13 71",
+      "label": "進氣集氣箱總成（含原廠空濾）",
+      "name_en": "Intake Silencer / Airbox Assembly",
+      "spec": "PP-GF30 高容積強制進氣集氣箱；原廠濾芯 13 71 7 713 428（圖號 13_1413）",
+      "desc": "K43 專用高容積進氣靜音集氣箱（Intake Muffler），搭配單側進氣導管與原廠紙質高流量空濾芯（13 71 7 713 428），提供 1,293 cc 直列四缸高轉充氣效率。",
+      "verified": true,
+      "source": "BMW K1300R ETK 13_1413; BeemerBoneyard / MotoParts22 (13717705567); BMW Europe Moto (13717713428)"
+    },
+    "ENG_ThrottleBodies": {
+      "oem_number": "13 54 7 712 156",
+      "oem_group": "13 54",
+      "label": "四喉節流閥體總成",
+      "name_en": "Throttle Housing Assembly (46 mm x 4)",
+      "spec": "46 mm 四喉獨立節流閥組；節氣門位置感測器 TPS 13 54 8 406 249（圖號 13_1299）",
+      "desc": "BMS-K 電子燃油噴射系統核心四喉節流閥總成，配備四組獨立 46 mm 蝶閥、怠速步進馬達與 TPS 感測器（13 54 8 406 249），精準控制全轉域進氣響應。",
+      "verified": true,
+      "source": "ShopBMWMotorcycles 2010 K1300R microfiche (fuel-system--throttle-valve-and-actuator, 13_1299)"
+    },
+    "ENG_IgnitionCoils": {
+      "oem_number": "12 13 8 523 968",
+      "oem_group": "12 13",
+      "label": "高壓點火考耳（直插式 ×4）",
+      "name_en": "Ignition Stick Coils (Qty 4)",
+      "spec": "獨立缸頭直插式考耳 ×4（黑）；對應火星塞 12 12 7 728 635（圖號 12_1956）",
+      "desc": "四支獨立缸頂直插式高壓點火線圈（Stick Coil），直接套合於四缸火星塞（12 12 7 728 635），由 BMS-K ECU 結合爆震感測器獨立控制各缸點火正時。",
+      "verified": true,
+      "source": "ShopBMWMotorcyclesUSA K1300R microfiche (12_1956)"
+    },
+    "ENG_ValveCover": {
+      "oem_number": "11 12 7 687 203",
+      "oem_group": "11 12",
+      "label": "黑色汽缸頭氣門室蓋",
+      "name_en": "Cylinder Head Cover (Black / Schwarz)",
+      "spec": "鎂鋁合金壓鑄黑色塗裝氣門室蓋（圖號 11_3802）",
+      "desc": "K1300R 黑色烤漆輕量化鎂鋁合金汽缸頭頂蓋，密封前傾 55° 的 DOHC 凸輪軸室並整合四缸考耳穿孔與二次空氣（SAS）閥座。",
+      "verified": true,
+      "source": "BMW Motorrad OEM Catalog (11127687203, K1300R/K1300S/K1300GT, diagram 11_3802)"
+    },
+    "ENG_Camshafts": {
+      "oem_number": "11 31 7 726 511 / 11 31 7 726 514",
+      "oem_group": "11 31",
+      "label": "進氣 / 排氣雙凸輪軸（DOHC）",
+      "name_en": "Inlet & Outlet Camshafts (DOHC)",
+      "spec": "進氣凸輪軸 11 31 7 726 511；排氣凸輪軸 11 31 7 726 514；正時鏈條 11 31 7 701 207（圖號 11_4273）",
+      "desc": "雙頂置凸輪軸（DOHC）搭配高轉低慣量搖臂指狀從動件（Finger Follower）配氣機構，由高強度靜音正時鏈條（11 31 7 701 207）驅動，支援 11,000 rpm 紅線轉速。",
+      "verified": true,
+      "source": "bike-parts-bmw.com K1300R (K43 0518/0519) diagram 11_4273"
+    },
+    "ENG_CylinderHead": {
+      "oem_number": "11 12 7 716 528",
+      "oem_group": "11 12",
+      "label": "DOHC 16 汽門汽缸頭總成",
+      "name_en": "Cylinder Head (DOHC 16-Valve)",
+      "spec": "鋁合金 16 汽門高壓縮比 13.0:1 汽缸頭；汽缸床墊片 11 12 7 712 947（圖號 11_3801）",
+      "desc": "源自 F1 氣道技術的 K1300 專用 16 汽門鋁合金汽缸頭，具備緊湊屋脊式燃燒室與高速指狀搖臂結構，搭配多層金屬汽缸床墊片（11 12 7 712 947）。",
+      "verified": true,
+      "source": "BMW K1300R/S/GT OEM listings (11127716528); BMW eStore 2012 K1300R (11127712947, 11_3801)"
+    },
+    "ENG_Pistons_Conrods": {
+      "oem_number": "11 25 7 713 547 / 11 24 7 713 536",
+      "oem_group": "11 25 / 11 24",
+      "label": "輕量化活塞與鍛造連桿組（×4）",
+      "name_en": "Pistons & Connecting Rods (Set of 4)",
+      "spec": "Ø80.0 mm 活塞 11 25 7 713 547 (×4)；鍛造裂解式連桿 11 24 7 713 536 (×4)（圖號 11_3809 / 11_3808）",
+      "desc": "K1300 擴缸至 80.0 mm 缸徑專用輕量化平頂高壓縮比（13.0:1）活塞組與高強度鍛造鋼製裂解式（Cracked-Cap）連桿組。",
+      "verified": true,
+      "source": "Bob's Motorcycles K1300R diagram 11_3809 (11257713547); ShopBMWMotorcyclesUSA K1300R (11247713536)"
+    },
+    "ENG_CylinderBlock": {
+      "oem_number": "11 11 7 713 471",
+      "oem_group": "11 11",
+      "label": "前傾 55° 四缸汽缸體（整合上曲軸箱）",
+      "name_en": "Engine Block / Integrated Cylinder Bank",
+      "spec": "80.0 mm 缸徑一體壓鑄鋁合金汽缸本體（與上曲軸箱同模鑄造，圖號 11_3891）",
+      "desc": "K1300R 標誌性向前傾斜 55° 的直列四缸鋁合金缸體，與上曲軸箱採閉式水道一體壓鑄並鍍層強化缸壁，大幅降低整車重心並直接作為車架受力結構件。",
+      "verified": true,
+      "source": "Bob's Motorcycles K1300R microfiche diagram 11_3891 (11117713471)"
+    },
+    "ENG_Crankshaft": {
+      "oem_number": "11 21 7 713 526",
+      "oem_group": "11 21",
+      "label": "一體鍛造四缸曲軸",
+      "name_en": "Crankshaft (64.3 mm Stroke)",
+      "spec": "一體鍛造合金鋼曲軸，64.3 mm 衝程，180° 曲柄銷配置（圖號 11_3807）",
+      "desc": "K1300 專屬加長 64.3 mm 衝程鍛造鋼曲軸（相較 K1200 之 59.0 mm），搭配雙平衡軸驅動齒輪，在 8,250 rpm 輸出高達 140 Nm 強勁扭力。",
+      "verified": true,
+      "source": "Bob's Motorcycles K1300R microfiche diagram 11_3807 (11217713526)"
+    },
+    "ENG_Gearbox_Cassette": {
+      "oem_number": "23 00 7 726 370",
+      "oem_group": "23 00",
+      "label": "六速卡匣式手排變速箱總成",
+      "name_en": "6-Gear Manual Transmission Cassette (Black)",
+      "spec": "六速抽屜式（Cassette）常嚙合齒輪箱（黑）；墊片 23 00 7 678 015；檔位感測器 23 00 7 718 016（圖號 23_1160）",
+      "desc": "賽車級可獨立側抽維修的六速卡匣式變速箱總成，K1300 世代強化撥叉與齒輪咬合精度，並支援 BMW HP 電子快排（Gearshift Assistant）。",
+      "verified": true,
+      "source": "ShopBMWMotorcyclesUSA 2010 K1300R microfiche (manual-transmission--manual-transmission, 23_1160)"
+    },
+    "ENG_ClutchBasket_Plates": {
+      "oem_number": "21 21 7 700 501 / 21 21 7 700 514",
+      "oem_group": "21 21",
+      "label": "濕式多片離合器外籃與摩擦片組",
+      "name_en": "Clutch Basket & Multi-Plate Lamellar Package",
+      "spec": "離合器外籃 21 21 7 700 501；多片摩擦片/鋼片套件 21 21 7 700 514（圖號 21_0209）",
+      "desc": "液壓驅動大扭矩濕式多片離合器核心組件，外籃與全組耐高溫摩擦片（Lamellar Package）對應 140 Nm 輸出並具備優異散熱與接合線性度。",
+      "verified": true,
+      "source": "bike-parts-bmw.com K1300R (K43 0518/0519) diagram 21_0209"
+    },
+    "ENG_ClutchCover": {
+      "oem_number": "11 14 7 714 011",
+      "oem_group": "11 14",
+      "label": "右側黑色離合器外蓋",
+      "name_en": "Clutch Cover / Right Engine Housing Cover (Black)",
+      "spec": "壓鑄鋁合金黑色離合器側蓋；對應墊片 11 14 7 727 974（圖號 11_3815）",
+      "desc": "引擎右側黑色烤漆離合器護蓋，整合離合器油壓推桿入口與加機油孔，搭配專用密封墊片（11 14 7 727 974）。",
+      "verified": true,
+      "source": "Bob's Motorcycles K1300R microfiche diagram 11_3815 (11147714011)"
+    },
+    "ENG_WaterPump": {
+      "oem_number": "11 51 7 687 224",
+      "oem_group": "11 51",
+      "label": "冷卻水泵殼體與葉輪總成",
+      "name_en": "Coolant Water Pump Housing Assembly",
+      "spec": "黑色水泵本體 11 51 7 687 224；泵軸組 11 51 7 700 861；葉輪 11 51 7 679 940；外蓋 11 51 7 687 227（圖號 11_3828）",
+      "desc": "引擎左側高流量機械式冷卻水泵總成，與機油泵共軸驅動，負責高速循環冷卻液流經前傾四缸缸體與大型水冷散熱排。",
+      "verified": true,
+      "source": "ShopBMWMotorcyclesUSA 2010 K1300R microfiche (engine--coolant-pump-with-drive, 11_3828)"
+    },
+    "ENG_AlternatorRotor": {
+      "oem_number": "12 31 7 701 566",
+      "oem_group": "12 31",
+      "label": "Bosch 55A 發電機與轉子驅動總成",
+      "name_en": "Alternator Bosch 55A / 580W",
+      "spec": "Bosch 55A (580W) 三相交流發電機；驅動聯軸器 11 26 7 686 298（圖號 12_1747）",
+      "desc": "獨立後置式 Bosch 55A 高輸出三相交流發電機，供應 CAN-Bus 電系、雙 H7 大燈、ESA II 電子懸吊、ABS 與加溫把手所需電力。",
+      "verified": true,
+      "source": "BMW eStore 2011 K1300R microfiche (12_1747)"
+    },
+    "ENG_AlternatorCover": {
+      "oem_number": "11 14 7 674 573",
+      "oem_group": "11 14",
+      "label": "左側引擎黑色外蓋",
+      "name_en": "Engine Housing Cover Left (Black / Schwarz)",
+      "spec": "壓鑄鋁合金黑色引擎左側護蓋（圖號 11_3814）",
+      "desc": "包覆引擎左側傳動與乾式油底殼輔助齒輪室的黑色鋁合金外蓋，兼顧隔音降噪與車體左側機械保護。",
+      "verified": true,
+      "source": "Bob's Motorcycles K1300R microfiche diagram 11_3814 (11147674573)"
+    },
+    "ENG_Crankcase": {
+      "oem_number": "11 11 7 713 471",
+      "oem_group": "11 11",
+      "label": "上下對開式曲軸箱總成（與缸體配對搪孔）",
+      "name_en": "Crankcase / Engine Block Matched Assembly",
+      "spec": "上缸體/曲軸箱與下軸承座配對精搪總成（不單售下殼體，圖號 11_3891）",
+      "desc": "BMW K1300R 採曲軸中心線水平對開設計，主軸承下座（Bedplate）與上汽缸體配對精密線搪，原廠以整合總成件號 11 11 7 713 471 供應。",
+      "verified": true,
+      "source": "Bob's Motorcycles K1300R microfiche diagram 11_3891 (11117713471)"
+    },
+    "ENG_OilPan": {
+      "oem_number": "11 13 7 675 685",
+      "oem_group": "11 13",
+      "label": "乾式油底殼底盤",
+      "name_en": "Oil Pan (Dry-Sump Lower Sump)",
+      "spec": "薄型壓鑄鋁合金乾式潤滑底殼；磁性洩油螺絲 11 13 7 720 999（圖號 11_3810）",
+      "desc": "配合乾式油槽潤滑系統（獨立機油箱位於坐墊下），引擎底部僅需極薄壓鑄鋁合金集油底殼，大幅降低引擎安裝高度與整車重心。",
+      "verified": true,
+      "source": "ShopBMWMotorcyclesUSA K1300R microfiche (engine--oil-pan, 11_3810)"
+    },
+    "ENG_Radiator": {
+      "oem_number": "17 11 7 672 746",
+      "oem_group": "17 11",
+      "label": "弧形高散熱鋁合金水箱",
+      "name_en": "Engine Coolant Radiator",
+      "spec": "全鋁合金弧形高密度散熱水排；副水箱 17 11 7 699 540（圖號 17_0456 / 17_0346）",
+      "desc": "大型弧形全鋁合金冷卻水箱，搭配後置溫控電動抽風扇與側置副水箱（17 11 7 699 540），對應 173 hp 四缸引擎於市區與高負載環境之散熱需求。",
+      "verified": true,
+      "source": "ShopBMWMotorcyclesUSA K1300R microfiche (17_0456); bike-parts-bmw.com (17_0346)"
+    },
+    "ENG_OilCooler": {
+      "oem_number": "17 21 7 713 434",
+      "oem_group": "17 21",
+      "label": "K1300R 專用前置機油冷卻器",
+      "name_en": "Oil Cooler (K1300R Specific)",
+      "spec": "鋁合金層疊式前置機油冷卻排，K1300R (K43) 專用料號（有別於 K1300S 之 17 21 7 713 433，圖號 17_1118）",
+      "desc": "安裝於水箱下方獨立進風區的 K1300R 專屬鋁合金機油冷卻器，維持高轉激駕與長途高速巡航時的機油黏度與熱穩定性。",
+      "verified": true,
+      "source": "ShopBMWMotorcycles 2011 K1300R microfiche (cooling--oil-cooler, 17_1118)"
+    },
+    "ENG_Wunderlich_Sliders": {
+      "oem_number": "Aftermarket Wunderlich (車身防倒球已停產無原廠11碼；參考 BMW 46 71 / 圖號 46_0872)",
+      "oem_group": "46 71",
+      "label": "Wunderlich 引擎與車架防倒滑塊組（改裝件）",
+      "name_en": "Wunderlich Frame / Engine Crash Sliders (Aftermarket)",
+      "spec": "德國 Wunderlich 改裝保護件（現行 K1300R 已驗證防倒球：前軸 42154-002、後軸傳動 20350-002、軸孔 42157-002；原廠防撞件群組 46_0872）",
+      "desc": "鎖附於鋁合金主車架與引擎固定點之高耐磨塑鋼防倒滑塊組，於倒車滑行時保護鋁合金橋式車架、散熱罩與離合器外蓋；Wunderlich 現行目錄針對 K1300R 提供 DOUBLESHOCK 前軸（42154-002）與後傳動（20350-002）保護滑塊。",
+      "verified": false,
+      "source": "wunderlich.de/en/products/bmw-k-series/k-1300-r/ (42154-002, 20350-002, 42157-002); BMW ETK 46_0872"
+    },
+    "FRONT_Tire": {
+      "oem_number": "OEM 36 12 (輪胎屬品牌規格耗材，依原廠認證胎款確認；120/70 ZR17 M/C 58W)",
+      "oem_group": "36 12",
+      "label": "前輪高性能輻射層運動胎",
+      "name_en": "Front Radial Tubeless Tire (120/70 ZR17)",
+      "spec": "120/70 ZR17 M/C (58W) TL 無內胎鋼絲輻射層跑胎；標準冷胎壓 2.5 bar",
+      "desc": "BMW K1300R 原廠標準前輪規格 120/70 ZR17 (58W)，出廠認證配胎涵蓋 Metzeler Sportec M3/M5、Michelin Pilot Power 等高抓地力街跑胎（RealOEM 群組 36 12 不設單一固定 11 碼）。",
+      "verified": false,
+      "source": "BMW K1300R Rider's Manual & Technical Specification (Group 36 12)"
+    },
+    "FRONT_Rim": {
+      "oem_number": "36 31 8 536 239",
+      "oem_group": "36 31",
+      "label": "前 17 吋鑄造運動鋁圈（選配 HP 鍛造圈）",
+      "name_en": "Cast Aluminum Front Wheel Rim Sport (3.50 x 17)",
+      "spec": "3.50 x 17\" 黑色鑄造鋁合金輪框 36 31 8 536 239（圖號 36_0815）；選配 HP 鍛造前框 71 60 7 710 904（圖號 77_0097）",
+      "desc": "K1300R 標準 3.50 x 17 吋多輻條輕量化鑄造鋁合金前輪框，具高剛性與低轉動慣量；原廠另提供減重 HP 鍛造前輪框（71 60 7 710 904）作為高階選配。",
+      "verified": true,
+      "source": "BMW Europe Moto K1300R/S (36318536239); bike-parts-bmw.com K1300R 77_0097 (71607710904)"
+    },
+    "FRONT_BrakeDiscs": {
+      "oem_number": "34 11 7 701 456",
+      "oem_group": "34 11",
+      "label": "前 Ø320 mm 雙浮動煞車碟盤（×2）",
+      "name_en": "Front Floating Brake Rotors (320 mm, Qty 2)",
+      "spec": "Ø320 mm × 5.0 mm 不鏽鋼半浮動打孔通風碟盤（含鉚釘浮動扣，左右通用 ×2，圖號 34_1663）",
+      "desc": "前輪左右對稱配置之 320 mm 大口徑高碳不鏽鋼浮動式煞車碟盤，配合 BMW Integral ABS（部分連動防鎖死系統）提供極致制動力與抗熱衰表現。",
+      "verified": true,
+      "source": "BMW eStore 2011 K1300R microfiche (brakes--front-wheel-brake, 34_1663)"
+    },
+    "FRONT_Calipers": {
+      "oem_number": "34 11 7 722 517 / 34 11 7 722 518",
+      "oem_group": "34 11",
+      "label": "前對向四活塞固定式煞車卡鉗（左 / 右）",
+      "name_en": "Front 4-Piston Fixed Brake Calipers (L / R)",
+      "spec": "左側卡鉗 34 11 7 722 517；右側卡鉗 34 11 7 722 518；原廠來令片 34 11 8 395 858（圖號 34_1663）",
+      "desc": "鎖附於 Duolever 剛性前叉輪架上的對向四活塞固定式鋁合金卡鉗組，搭配燒結金屬來令片（34 11 8 395 858）與金屬編織煞車油管。",
+      "verified": true,
+      "source": "BMW eStore 2011 K1300R microfiche (brakes--front-wheel-brake, 34_1663)"
+    },
+    "FRONT_Duolever_Forks": {
+      "oem_number": "31 44 8 536 114",
+      "oem_group": "31 44",
+      "label": "Duolever 鋁合金前輪架（剛性前叉本體）",
+      "name_en": "Duolever Wheel Carrier / Rigid Front Fork",
+      "spec": "高剛性鋁合金壓鑄前輪架 31 44 8 536 114；下球頭 31 44 7 694 428 / 31 44 5 B3A 3D4；上球頭 31 44 7 694 429 / 31 44 5 B3A 3D5；快拆前軸 31 44 8 526 440（圖號 31_0701）",
+      "desc": "BMW 專利 Duolever 懸吊核心剛性鋁合金雙叉臂輪架（Wheel Carrier），無傳統伸縮內外管結構，透過上下雙球頭關節與縱向搖臂分離轉向與減震受力，實現優異抗煞車點頭特性。",
+      "verified": true,
+      "source": "Bob's Motorcycles K1300R ECE microfiche diagram 31_0701 (31448536114)"
+    },
+    "FRONT_Reflectors": {
+      "oem_number": "63 14 7 671 350",
+      "oem_group": "63 14",
+      "label": "前叉側向琥珀色反光片組",
+      "name_en": "Front Fork Amber Side Reflectors (Yellow, Qty 2)",
+      "spec": "琥珀黃色側向反光片 63 14 7 671 350 (×2)；左支架 63 14 7 694 167；右支架 63 14 7 694 168（圖號 63_1154）",
+      "desc": "符合美規（US 0519）與國際安全法規之前懸吊兩側琥珀黃色側向反光片與專用支架，提升夜間側面辨識度。",
+      "verified": true,
+      "source": "Bob's Motorcycles K1300R USA microfiche diagram 63_1154 (63147671350)"
+    },
+    "FRONT_Duolever_Linkage": {
+      "oem_number": "31 44 7 677 071 / 31 44 7 714 625",
+      "oem_group": "31 44",
+      "label": "Duolever 上 / 下縱向鋁合金鍛造搖臂連桿",
+      "name_en": "Duolever Upper & Lower Trailing Arms",
+      "spec": "上縱向搖臂 31 44 7 677 071；下縱向搖臂 31 44 7 714 625；樞軸銷 M24 31 44 7 675 977 / M27 31 44 7 675 978（圖號 31_0947）",
+      "desc": "構成 Duolever 平行四連桿幾何之上下雙鍛造鋁合金縱向搖臂（Trailing Arms），由 K1200 的鑄鐵升級為輕量化高強度鍛造鋁合金，大幅減輕簧下質量並提升路感回饋。",
+      "verified": true,
+      "source": "Bob's Motorcycles K1300R USA microfiche diagram 31_0947 (31447677071, 31447714625); BMW eStore 2011 K1300R"
+    },
+    "FRONT_Fender_Carbon": {
+      "oem_number": "71 60 7 698 745",
+      "oem_group": "71 60 / 46 61",
+      "label": "HP 碳纖維前土除（兼列原廠標準與 Ilmberger 件）",
+      "name_en": "BMW HP Carbon Front Wheel Cover / Fender",
+      "spec": "BMW 原廠 HP 碳纖維前輪覆蓋組 71 60 7 698 745 / HP 前土除 71 60 7 708 487；標準塑膠前土除 46 61 7 686 597；Ilmberger 碳纖 KVO.001.K120R.K（圖號 46_0959）",
+      "desc": "貼合 Duolever 剛性前輪架設計之高壓釜預浸碳纖維前擋泥板，提供輕量化視覺質感與抗石擊保護，直接對應原廠鎖點安裝。",
+      "verified": true,
+      "source": "Bob's Motorcycles K1300R ECE diagram 46_0959 (71607698745, 46617686597); Webike BMW OEM (71607708487); Ilmberger Carbon (KVO.001.K120R.K)"
+    },
+    "REAR_Tire": {
+      "oem_number": "OEM 36 12 (輪胎屬品牌規格耗材，依原廠認證胎款確認；180/55 ZR17 標準 / 190/55 ZR17 運動寬胎)",
+      "oem_group": "36 12",
+      "label": "後輪 190 寬幅輻射層運動胎",
+      "name_en": "Rear Radial Tubeless Tire (180/55 or 190/55 ZR17)",
+      "spec": "190/55 ZR17 M/C (75W) TL（配 6.00\" 運動寬框；標準 5.50\" 框配 180/55 ZR17 73W）；冷胎壓 2.9 bar",
+      "desc": "BMW K1300R 原廠選配運動輪圈對應 190/55 ZR17 (75W) 寬幅跑胎，承受 173 hp / 140 Nm 猛爆後輪扭力並提供深傾角彎道支撐（RealOEM 群組 36 12 不設單一固定 11 碼）。",
+      "verified": false,
+      "source": "BMW K1300R Rider's Manual & Technical Specification (Group 36 12)"
+    },
+    "REAR_Rim": {
+      "oem_number": "36 31 8 529 041",
+      "oem_group": "36 31",
+      "label": "後 17 吋 6.00 寬幅單搖臂鑄造運動鋁圈",
+      "name_en": "Cast Aluminum Rear Wheel Rim Sport (6.00 x 17, Asphalt Grey)",
+      "spec": "6.00 x 17\" 瀝青灰運動寬幅單搖臂輪框 36 31 8 529 041（圖號 36_0782）；選配 HP 鍛造後框 71 60 7 709 398（圖號 77_0097）",
+      "desc": "專為 EVO Paralever 單搖臂五孔法蘭設計之 6.00 x 17 吋運動寬幅後鋁圈，展現無右側搖臂遮蔽的極致機械鏤空美學。",
+      "verified": true,
+      "source": "BMW Europe Moto K1300R/S (36318529041); bike-parts-bmw.com K1300R 77_0097 (71607709398)"
+    },
+    "REAR_Brake": {
+      "oem_number": "34 21 7 664 102 / 34 21 8 541 370",
+      "oem_group": "34 21",
+      "label": "後 Ø265 mm 碟盤與雙活塞浮動卡鉗總成",
+      "name_en": "Rear Brake Disc (265 mm) & 2-Piston Floating Caliper",
+      "spec": "後碟盤 Ø265 mm 34 21 7 664 102；後雙活塞浮動卡鉗 34 21 8 541 370；後煞車皮 34 21 8 541 388（圖號 34_1425）",
+      "desc": "與部分連動式（Partial Integral）ABS 整合的後輪煞車系統，拉動前煞車拉桿時自動依負載分配後輪制動力，有效穩定車身姿態。",
+      "verified": true,
+      "source": "BMW eStore 2011 K1300R microfiche (brakes--rear-wheel-brake, 34_1425)"
+    },
+    "REAR_Paralever_Swingarm": {
+      "oem_number": "33 17 7 709 269",
+      "oem_group": "33 17",
+      "label": "EVO Paralever 單搖臂軸傳動殼體（瀝青灰）",
+      "name_en": "EVO Paralever Single-Sided Swingarm (Asphalt Grey)",
+      "spec": "中空壓鑄鋁合金單搖臂（內藏傳動軸與終傳齒輪箱，瀝青灰，圖號 33_1241 / 33_1650 / 33_1785）",
+      "desc": "BMW 經典第二代 EVO Paralever 單側軸傳動搖臂，將反扭力拉桿置於搖臂上方並增加離地淨高，徹底消除軸傳動加減速的「抬尾／沉尾」效應。",
+      "verified": true,
+      "source": "ShopBMWMotorcycles 2010 K1300R microfiche (rear-axle-rear-wheel-drive-suspension--rear-swing-arm-with-bearing-strut, 33_1241)"
+    },
+    "REAR_MonoShock": {
+      "oem_number": "33 53 7 714 509",
+      "oem_group": "33 53",
+      "label": "後中置 ESA II 電子可調避震器總成",
+      "name_en": "Rear Spring Strut ESA II (Electronic Suspension Adjustment)",
+      "spec": "K1300R 專用 ESA II 電控液壓預載＋阻尼＋彈簧係數可調後避震器（圖號 33_1488）",
+      "desc": "搭載第二代 ESA II 電子懸吊系統之後中置多連桿單筒避震器，騎士可於把手按鍵即時切換 Comfort / Normal / Sport 三段阻尼，並針對單人、雙載或滿載行李電動調整預載與副彈性體剛性。",
+      "verified": true,
+      "source": "Bob's Motorcycles K1300R USA/ECE microfiche diagram 33_1488 (33537714509)"
+    },
+    "FRAME_MainBridge": {
+      "oem_number": "46 51 7 714 640",
+      "oem_group": "46 51",
+      "label": "鋁合金雙翼樑橋式主車架",
+      "name_en": "Cast Aluminum Bridge-Type Main Frame",
+      "spec": "壓鑄與擠型焊接鋁合金橋式主車架，將引擎納入承力結構（圖號 46_0871）",
+      "desc": "K1300R 輕量化高剛性鋁合金橋式主車架，前段整合 Duolever 雙搖臂樞軸與轉向頭座，後段支撐 Paralever 單搖臂樞軸並環抱進氣集氣箱與油箱。",
+      "verified": true,
+      "source": "Bob's Motorcycles K1300R USA/ECE microfiche diagram 46_0871 (46517714640)"
+    },
+    "FRAME_RearSubframe": {
+      "oem_number": "46 51 7 682 443",
+      "oem_group": "46 51",
+      "label": "黑色鋁合金螺栓固定式副車架",
+      "name_en": "Rear Subframe (Black)",
+      "spec": "四點螺栓可拆式高強度鋁合金後副車架（黑，圖號 46_0876）",
+      "desc": "鎖附於主車架後端之輕量化後副車架，承載雙人坐墊、後座腳踏、牌照架以及原廠 Sport Pannier 側箱支架與行李載重。",
+      "verified": true,
+      "source": "BMW K1300R K43 / K1300S K40 OEM catalog listings (46517682443, diagram 46_0876)"
+    },
+    "FRAME_HeelGuards": {
+      "oem_number": "46 71 7 714 641",
+      "oem_group": "46 71",
+      "label": "騎士鋁合金腳踏板座與碳纖防燙腳跟護片",
+      "name_en": "Rider Footrest Plate & Heel Guards",
+      "spec": "左側騎士腳踏板座 46 71 7 714 641（圖號 46_0873）；改裝 Ilmberger 碳纖維左右腳跟護片組 FSO.004.K120S.K",
+      "desc": "壓鑄鋁合金騎士前腳踏總成支架與整合式腳跟防護板（Heel Guards），有效隔絕靴跟與車架/排氣管接觸，可選配 BMW HP 鍛造腳踏或 Ilmberger 碳纖維腳跟護片（FSO.004.K120S.K）。",
+      "verified": true,
+      "source": "ShopBMWMotorcycles K1300R (46717714641, 46_0873); Ilmberger Carbon K1300R (FSO.004.K120S.K)"
+    },
+    "FRAME_PannierRails_Rack": {
+      "oem_number": "71 60 7 684 618",
+      "oem_group": "71 60",
+      "label": "原廠運動側箱快拆固定架與鎖附套件",
+      "name_en": "BMW Sport Case Holder / Pannier Mounting Rails",
+      "spec": "K1300R 原廠側箱固定架 71 60 7 684 618；專用安裝螺絲套件 71 60 7 680 841（圖號 77_0115）",
+      "desc": "低調整合於後副車架與後腳踏座之 BMW 原廠快拆式側箱固定架（蘑菇頭鎖點＋下支撐臂），拆下 Sport 側箱後幾乎不破壞街車尾部線條。",
+      "verified": true,
+      "source": "GP Bikes BMW K1300R OEM Accessories (71607684618, 71607680841, diagram 77_0115); Webike"
+    },
+    "EXHAUST_Headers_Midpipe": {
+      "oem_number": "18 11 7 723 242",
+      "oem_group": "18 11",
+      "label": "4-2-1 不鏽鋼排氣頭中段（含排氣閥門與觸媒）",
+      "name_en": "Exhaust Manifold with Exhaust Flap & Catalyst",
+      "spec": "4-into-2-into-1 不鏽鋼頭中段總成，整合閉迴路三元觸媒與電控排氣閥門（圖號 18_0822 / 18_0823）",
+      "desc": "K1300 世代導入之高效 4-2-1 不鏽鋼頭段與中段集氣管，內建由伺服馬達控制之排氣閥門（Exhaust Flap），兼顧低轉豐沛扭力與高轉順暢排氣流速。",
+      "verified": true,
+      "source": "Bob's Motorcycles K1300R microfiche diagram 18_0822 (18117723242)"
+    },
+    "EXHAUST_HeatShield": {
+      "oem_number": "18 21 7 713 440",
+      "oem_group": "18 21 / 71 60",
+      "label": "排氣管接頭隔熱防燙護蓋（選配 HP 碳纖版）",
+      "name_en": "Exhaust Inlet Pipe Heat Shield Cover",
+      "spec": "原廠不鏽鋼/消光防燙蓋 18 21 7 713 440（圖號 18_0822）；原廠 HP 碳纖防燙蓋 71 60 7 721 668（圖號 77_0077）；油底殼隔熱板 18 22 7 680 951",
+      "desc": "覆蓋於中段接尾段閥門處之高溫隔熱護蓋，保護騎士右腳跟免於燙傷並修飾排氣管接口線條，可升級 BMW 原廠 HP 碳纖維版本（71 60 7 721 668）。",
+      "verified": true,
+      "source": "Bob's Motorcycles K1300R 18_0822 (18217713440, 18227680951); bike-parts-bmw.com K1300R 77_0077 (71607721668)"
+    },
+    "EXHAUST_TwoBrothers": {
+      "oem_number": "TBR 005-2650419V / 005-2650420V",
+      "oem_group": "77 11 (Aftermarket)",
+      "label": "Two Brothers Racing V.A.L.E. 改裝尾段排氣管",
+      "name_en": "Two Brothers Racing V.A.L.E. Slip-On Exhaust System",
+      "spec": "美國 TBR V.A.L.E. 無彈簧鎖固式滑套尾段（K1300R/S 09-15：碳纖桶身 005-2650419V、鈦合金 005-2650420V；對應原廠 Akrapovic 群組 77_0076）",
+      "desc": "採用 Two Brothers Racing 專利 V.A.L.E.（Variable Axis Locking Exhaust）CNC 鋁合金無彈簧對位鎖固法蘭，高壓釜 33M 碳纖維或鈦合金桶身，顯著減重並釋放渾厚低沉四缸聲浪。",
+      "verified": true,
+      "source": "RevZilla Two Brothers V.A.L.E. BMW K1300S/K1300R (005-2650419V, 005-2650420V); MotoWorldOnline"
+    },
+    "EXHAUST_CarbonTip": {
+      "oem_number": "TBR 005-7-1CF-KIT",
+      "oem_group": "77 11 (Aftermarket)",
+      "label": "TBR 碳纖維造型排氣尾蓋組",
+      "name_en": "Two Brothers Racing M-2 Carbon Fiber End Cap Kit",
+      "spec": "Two Brothers Racing M-2 專用高溫航太級環氧樹脂碳纖維替換尾蓋套件 005-7-1CF-KIT",
+      "desc": "航太等級耐高溫環氧樹脂熱壓成型碳纖維排氣出口尾蓋，搭配經典 CNC 內六角防鬆螺栓鎖固於消音器尾端，與碳纖桶身形成一體化賽道視覺。",
+      "verified": true,
+      "source": "Summit Racing Two Brothers M-2 Carbon Fiber Replacement End Cap Kit (005-7-1CF-KIT)"
+    },
+    "EXHAUST_OutletBore": {
+      "oem_number": "TBR 005-P1-N / 005-P1-XK",
+      "oem_group": "77 11 (Aftermarket)",
+      "label": "TBR P1 / P1-X 排氣尾口直通消音塞",
+      "name_en": "Two Brothers Racing P1 / P1-X PowerTip Sound Diffuser",
+      "spec": "鋁合金直通擴散式尾口內管：P1 (005-P1-N, 內徑 Ø38 mm，降噪 3–4 dB) / P1-X (005-P1-XK, 出口 Ø38 mm / 入口 Ø32 mm)",
+      "desc": "專為 Two Brothers M-2/M-5/M-7 尾段設計之 CNC 鋁合金直通式 PowerTip 擴散消音塞，在幾乎不損耗馬力下降低約 3–4 dB 排氣噪音並收斂高頻爆音。",
+      "verified": true,
+      "source": "Summit Racing & Webike Japan Two Brothers PowerTip (005-P1-N, 005-P1-XK)"
+    },
+    "BODY_FuelTank": {
+      "oem_number": "16 11 7 711 999",
+      "oem_group": "16 11",
+      "label": "19 公升輕量化塑鋼主油箱",
+      "name_en": "Fuel Tank (19L Molded Plastic, K43)",
+      "spec": "19.0 L（含約 4.0 L 備用油）高密度塑鋼內膽油箱 16 11 7 711 999；前油箱支架 16 11 7 719 043（圖號 16_0751）",
+      "desc": "採低重心延伸至坐墊下方設計之 19 公升成型塑鋼油箱，內藏沉水式汽油泵浦與油量感測模組，外側包覆模組化烤漆飾板與電池維修蓋。",
+      "verified": true,
+      "source": "Bob's Motorcycles K43 microfiche (16117711999); BMW eStore 2011 K1300R (16117719043, 16_0751)"
+    },
+    "BODY_FuelCap": {
+      "oem_number": "16 11 7 706 777",
+      "oem_group": "16 11",
+      "label": "鋁合金鉸鏈式防盜油箱蓋（白鋁銀）",
+      "name_en": "Fuel Tank Filler Cap (Whitealu Metallic)",
+      "spec": "六顆內六角螺栓固定式鋁合金掀蓋油箱蓋 16 11 7 706 777；外飾環 16 11 7 681 038；加油導管 16 11 7 716 703（圖號 16_0748）",
+      "desc": "齊平式（Flush-Mount）白鋁金屬烤漆鋁合金加油口總成，支援與主鑰匙同步編碼鎖芯，兼具運動外觀與氣密防漏設計。",
+      "verified": true,
+      "source": "ShopBMWMotorcycles (16117706777, 16117681038, 16117716703); BMW eStore 2011 K1300R diagram 16_0748"
+    },
+    "BODY_TankKneePads": {
+      "oem_number": "Stompgrip 55-10-0080B (Kit 0080-1)",
+      "oem_group": "46 63 (Aftermarket)",
+      "label": "油箱兩側高抓力膝部防滑止滑貼",
+      "name_en": "Tank Knee Grip Pads (Stompgrip K1300R Kit 0080-1)",
+      "spec": "Stompgrip K1300R 專車開模立體顆粒止滑貼左右一對 55-10-0080B (Kit 0080-1)；對應原廠油箱護蓋群組 46_0962",
+      "desc": "專為 BMW K1300R 油箱腰線曲率裁切之高摩擦彈性體止滑貼，重煞與過彎傾倒時穩固鎖定騎士雙膝，減輕手腕壓力並防止防摔褲刮傷烤漆。",
+      "verified": true,
+      "source": "Stompgrip Official Catalog (BMW K1300 R Tank Grips 0080-1 / 55-10-0080B)"
+    },
+    "BODY_SideFairings_K1300R": {
+      "oem_number": "46 63 7 711 103 / 46 63 7 711 106",
+      "oem_group": "46 63",
+      "label": "K1300R 經典鯊魚鰓水箱側導流罩與進氣導管",
+      "name_en": "K1300R Side Fairing Radiator Shrouds & Air Intake Cover",
+      "spec": "左側進氣吸氣管罩 46 63 7 711 103（圖號 46_1808）；前右側整流側板 46 63 7 711 106；前左上側板 46 63 7 728 186；原廠廠徽 51 14 8 240 128",
+      "desc": "BMW K1300R 最具辨識度的肌肉感不對稱水箱導流罩與左側強制進氣吸氣口飾板（右飾板內嵌 BMW 藍白螺旋槳圓徽），兼具高速散熱導流與侵略性街頭美學。",
+      "verified": true,
+      "source": "Bob's Motorcycles K1300R USA diagram 46_1808 (46637711103, 51148240128); K1300R OEM panels (46637711106, 46637728186)"
+    },
+    "BODY_BellyPan_Carbon": {
+      "oem_number": "71 60 7 698 744",
+      "oem_group": "71 60 / 46 63",
+      "label": "BMW HP 碳纖維引擎下導流罩（下巴整流罩）",
+      "name_en": "BMW HP Carbon Engine Spoiler / Belly Pan Set",
+      "spec": "HP 碳纖維引擎下導流全套 71 60 7 698 744（左側 71 60 7 698 741 / 右側 71 60 7 698 742，圖號 77_0167）；改裝 Ilmberger 碳纖 VEU.013.K120R.K",
+      "desc": "包覆排氣頭段下方與乾式油底殼之 BMW 原廠 HP 高壓釜碳纖維引擎下導流罩，降低高速氣流亂流、防止前輪捲起碎石擊傷排氣頭段並大幅強化肌肉街車視覺重心。",
+      "verified": true,
+      "source": "BeemerBoneyard BMW OEM (71607698744); eBay OEM K1200R/K1300R (71607698741, 71607698742); Ilmberger Carbon (VEU.013.K120R.K)"
+    },
+    "BODY_Seat": {
+      "oem_number": "52 53 7 686 625",
+      "oem_group": "52 53",
+      "label": "原廠標準一體式高低差雙人坐墊（820 mm）",
+      "name_en": "Standard Bench Seat (Black, 820 mm)",
+      "spec": "K43 (K1300R / K1200R) 專用黑色標準高度 820 mm 防滑一體式坐墊（另有 790 mm 低座選配，圖號 52_3174）",
+      "desc": "兼顧長途巡航舒適度與運動騎姿支撐的兩段高低差一體式坐墊，透過尾端鑰匙快拆機構即可開啟取放隨車工具與檢修油箱下方電系。",
+      "verified": true,
+      "source": "BMW Europe Moto K1300R (K43 0518/0519) (52537686625, diagram 52_3174)"
+    },
+    "BODY_TailCarbon": {
+      "oem_number": "Ilmberger RHO.007.K120R.K / OEM 46 62 7 688 394",
+      "oem_group": "46 62 (Aftermarket Carbon)",
+      "label": "碳纖維車尾飾殼與尾燈包覆護罩",
+      "name_en": "Carbon Tail Light & Rear Cowl Cover (OEM Tail Trim 46 62 7 688 394)",
+      "spec": "Ilmberger 德國熱壓碳纖尾蓋 RHO.007.K120R.K（無扶手開孔版 RHO.008.K120R.K）；原廠標準尾殼 46 62 7 688 394（圖號 46_0956）",
+      "desc": "包覆 LED 尾燈與副車架尾端的輕量化熱壓成型碳纖維車尾上蓋，與原廠尾殼鎖點（46 62 7 688 394）完全相容，勾勒銳利俐落之尾部輪廓。",
+      "verified": true,
+      "source": "Ilmberger Carbon K1300R (RHO.007.K120R.K, RHO.008.K120R.K); ShopBMWMotorcyclesUSA 2010 K1300R (46627688394, 46_0956)"
+    },
+    "BODY_HeadlightHousing": {
+      "oem_number": "46 63 7 711 104",
+      "oem_group": "46 63",
+      "label": "不對稱戰鬥機頭燈外罩殼",
+      "name_en": "Headlight Cover / Asymmetric Mask Fairing",
+      "spec": "K1300R 專屬不對稱雙眼頭燈外罩 46 63 7 711 104；頭燈防塵蓋 63 12 7 674 984（圖號 46_1221）",
+      "desc": "K1300R 經典兇悍「大小眼」前臉的核心外觀外框罩殼，上方銜接原廠燻黑運動風鏡支架，打造德國工業粗獷機械感車頭造型。",
+      "verified": true,
+      "source": "BMW eStore 2012 K1300R microfiche (lights--headlight, 46_1221)"
+    },
+    "BODY_HeadlightLenses": {
+      "oem_number": "63 12 8 535 148",
+      "oem_group": "63 12",
+      "label": "經典大小眼不對稱雙燈組總成",
+      "name_en": "Headlight Assembly SAE (Asymmetric Dual Optics)",
+      "spec": "整合式雙反射面不對稱頭燈組 63 12 8 535 148；H7 12V 55W 鹵素燈泡 63 21 7 160 780（圖號 63_0942）",
+      "desc": "BMW Motorrad 招牌不對稱一大一小幾何頭燈光學總成，左側近光、右側雙遠光配置，具備優異夜間切線與高辨識度。",
+      "verified": true,
+      "source": "BMW eStore 2012 K1300R microfiche (lights--headlight, 63_0942)"
+    },
+    "BODY_Windscreen_Smoked": {
+      "oem_number": "46 63 7 714 614",
+      "oem_group": "46 63",
+      "label": "原廠燻黑運動短風鏡",
+      "name_en": "BMW Sport Windshield (Tinted / Smoked)",
+      "spec": "耐刮塗層聚碳酸酯深燻黑運動風鏡，K1300R (K43) 原廠配件 46 63 7 714 614（圖號 46_0958）",
+      "desc": "BMW Motorrad 原廠選配燻黑運動短風鏡，與大小眼頭燈罩與儀表總成無縫貼合，高速巡航時有效導流胸口風壓並強化暗黑跑格。",
+      "verified": true,
+      "source": "BMW Europe Moto K1300R (K43) (46637714614, diagram 46_0958)"
+    },
+    "BODY_Handlebars_Mirrors": {
+      "oem_number": "32 71 8 520 629 / 32 71 8 520 630",
+      "oem_group": "32 71 / 51 16",
+      "label": "鍛造鋁合金分離式把手與後視鏡組",
+      "name_en": "Forged Handlebars (L/R) & Rearview Mirrors",
+      "spec": "左把手 32 71 8 520 629；右把手 32 71 8 520 630；銀色上三角台橋板 32 71 7 699 461；平衡端子 32 71 7 660 112（圖號 32_1508）；後視鏡 51 16 7 685 505（圖號 51_5224）",
+      "desc": "鎖附於 Duolever 上轉向橋板的高剛性鍛造鋁合金左右分離式街車把手，搭配加重防震平衡端子（32 71 7 660 112）與原廠低風阻後視鏡（51 16 7 685 505）。",
+      "verified": true,
+      "source": "Bob's Motorcycles K1300R USA diagram 32_1508 (32718520629, 32718520630, 32717699461); ShopBMWMotorcyclesUSA K1300R (51167685505)"
+    },
+    "BODY_Cockpit_Grips": {
+      "oem_number": "62 11 7 712 088",
+      "oem_group": "62 11 / 32 72",
+      "label": "雙環指針液晶儀表總成與加溫握把控制組",
+      "name_en": "Instrument Cluster & Heated Grip Controls",
+      "spec": "儀表總成維修件 62 11 7 712 088（整組儀表依地區公英制與年份區分，如 62 11 7 725 816 / 62 11 7 718 207，圖號 62_0479）；兩段加溫握把圖號 32_2701 / 32_2752",
+      "desc": "K1300 世代雙指針時速/轉速表結合大型 LCD 行車資訊幕（顯示 ESA II 段數、檔位、胎壓 RDC、單圈計時與油量），整合新一代單鍵式方向燈總成與兩段電熱加溫握把。",
+      "verified": true,
+      "source": "ShopBMWMotorcycles K1300R (62117712088, diagram 62_0479); MaxBMW K1300R diagrams 32_2701 / 32_2752"
+    },
+    "BODY_TailLight": {
+      "oem_number": "63 21 8 526 958",
+      "oem_group": "63 21",
+      "label": "原廠透明殼高亮度 LED 尾燈組",
+      "name_en": "LED Taillight Assembly (Clear Lens, SAE)",
+      "spec": "透明燈殼高亮度矩陣式 LED 尾燈與煞車燈總成（圖號 63_1139）",
+      "desc": "K1300R 標準配備之高反應速度透明燈殼 LED 尾燈總成，抗震長壽且與 CAN-Bus 故障偵測系統整合。",
+      "verified": true,
+      "source": "ShopBMWMotorcycles K1300R microfiche (lights--taillights, 63_1139)"
+    },
+    "BODY_RearFender": {
+      "oem_number": "OEM 46 62 (圖號 46_0893 / 選配 HP 碳纖 77_0114 依年份與配置確認)",
+      "oem_group": "46 62",
+      "label": "後輪擋泥板 / 內土除總成",
+      "name_en": "Rear Mudguard / Wheel Hugger",
+      "spec": "原廠後輪擋泥板群組 46 62（圖號 46_0893）及選配後土除（圖號 77_0114）；已驗證改裝件 Wunderlich K1300R 後土除延長片 27760-300",
+      "desc": "安裝於後輪上方與副車架底部的擋泥防護結構，阻擋 190 寬後胎捲起之泥水與碎石噴濺至後中置 ESA II 避震器與排氣閥門機構。",
+      "verified": false,
+      "source": "MaxBMW K1300R diagrams 46_0893 & 77_0114; Wunderlich K1300R (27760-300)"
+    },
+    "BODY_LicensePlate_K1300R": {
+      "oem_number": "46 62 7 658 994",
+      "oem_group": "46 62",
+      "label": "原廠後牌照支架總成",
+      "name_en": "Rear License Plate Holder",
+      "spec": "歐規牌照支架 46 62 7 658 994（圖號 46_0878）；美規牌照支架 46 62 7 691 858（圖號 63_1154）",
+      "desc": "高強度強化尼龍一體成型後牌照懸臂支架，整合 LED 牌照照明燈、後方向燈鎖點與後方紅色反光片。",
+      "verified": true,
+      "source": "BMW eStore 2011 K1300R (46627658994, 46_0878); Bob's Motorcycles K1300R USA 63_1154 (46627691858)"
+    },
+    "ENG_OilCoolerGuard": {
+      "oem_number": "Wunderlich 31980-001",
+      "oem_group": "17 21 (Aftermarket)",
+      "label": "Wunderlich 機油冷卻器不鏽鋼防護網（改裝件）",
+      "name_en": "Wunderlich Oil Cooler Protection Grille (K1300R)",
+      "spec": "德國 Wunderlich K1300R 專用細目不鏽鋼散熱防護網＋耐高溫 ABS 外框，料號 31980-001（Boxer-Parts 編號 99-31980-001）",
+      "desc": "專為 BMW K1300R 前置低位機油冷卻器開發之抗震不鏽鋼細目保護護網，無損撞風散熱流量同時阻擋前輪彈起之碎石與飛蟲擊扁精細散熱鰭片。",
+      "verified": true,
+      "source": "Boxer-Parts.eu Wunderlich Oil Cooler Guard K1300R (99-31980-001 / Wunderlich 31980-001)"
+    },
+    "PANNIER_Right_Shell": {
+      "oem_number": "71 60 7 723 512",
+      "oem_group": "71 60",
+      "label": "BMW 原廠右側可擴充運動側箱（25L）",
+      "name_en": "BMW Motorrad Sport Side Case Right (25L Expandable)",
+      "spec": "右側可變容積運動側箱（約 17L 擴展至 25L，內附防水內袋，適用 K1300R K43 0518/0519，圖號 77_0116）",
+      "desc": "BMW 原廠專為 K1300R / K1300S 開發之風琴式可擴充硬殼運動側箱（右側），低風阻流線造型並整合防盜快拆鎖扣，單手即可鎖定或拆卸，支援車輛主鑰匙同齒編碼。",
+      "verified": true,
+      "source": "BMW Europe Moto K1300R K43 (71607723512, diagram 77_0116)"
+    },
+    "PANNIER_Right_Straps": {
+      "oem_number": "OEM 71 60 (圖號 77_0117 依箱體單件總成確認；參考側箱鎖附螺絲組 71 60 7 680 840)",
+      "oem_group": "71 60",
+      "label": "右側運動側箱風琴擴充拉帶與限位束帶",
+      "name_en": "Right Sport Case Expansion Straps & Retention Hardware",
+      "spec": "整合於右側 Sport Case（71 60 7 723 512）之可調式擴充拉桿與束帶組（圖號 77_0117）；已驗證關聯零件：側箱螺絲組 71 60 7 680 840、限位帶 L=500mm 71 60 7 699 871",
+      "desc": "控制右側 Sport 側箱風琴伸縮機構定位與內部行李固定之專用張緊束帶組件，確保高速騎行（原廠建議上限 180 km/h）時箱體緊實不晃動。",
+      "verified": false,
+      "source": "MaxBMW K1300R diagram 77_0117; BMW Motorrad Bohling / Webike (71607680840); ShopBMWMotorcycles (71607699871)"
+    },
+    "PANNIER_Left_Shell": {
+      "oem_number": "71 60 7 723 511",
+      "oem_group": "71 60",
+      "label": "BMW 原廠左側可擴充運動側箱（25L）",
+      "name_en": "BMW Motorrad Sport Side Case Left (25L Expandable)",
+      "spec": "左側可變容積運動側箱（約 17L 擴展至 25L，閃避排氣管側成型背板，適用 K1300R K43 0518/0519，圖號 77_0116）",
+      "desc": "BMW 原廠左側風琴式可擴充硬殼運動側箱，針對左側排氣管位置精密內縮成型並附隔熱設計，內建可拆式防水內袋與快拆提把。",
+      "verified": true,
+      "source": "BMW Europe Moto K1300R K43 (71607723511, diagram 77_0116)"
+    },
+    "PANNIER_Left_Straps": {
+      "oem_number": "OEM 71 60 (圖號 77_0117 依箱體單件總成確認；參考側箱鎖附螺絲組 71 60 7 680 840)",
+      "oem_group": "71 60",
+      "label": "左側運動側箱風琴擴充拉帶與限位束帶",
+      "name_en": "Left Sport Case Expansion Straps & Retention Hardware",
+      "spec": "整合於左側 Sport Case（71 60 7 723 511）之可調式擴充拉桿與束帶組（圖號 77_0117）；已驗證關聯零件：側箱螺絲組 71 60 7 680 840、限位帶 L=500mm 71 60 7 699 871",
+      "desc": "控制左側 Sport 側箱風琴伸縮機構定位與內部行李固定之專用張緊束帶組件，搭配防水內袋維持長途壯遊收納整齊與重心平衡。",
+      "verified": false,
+      "source": "MaxBMW K1300R diagram 77_0117; BMW Motorrad Bohling / Webike (71607680840); ShopBMWMotorcycles (71607699871)"
+    },
+    "BODY_Windscreen_Bolts": {
+      "oem_number": "OEM 46 63 (風鏡固定螺絲組)",
+      "oem_group": "46 63",
+      "label": "燻黑運動風鏡固定螺絲與橡膠墊圈組",
+      "name_en": "Sport Windshield Mounting Screws & Bushings",
+      "spec": "M5 不鏽鋼梅花頭螺絲 ×4（附防震橡膠襯套）",
+      "desc": "BMW K1300R 原廠運動小風鏡固定五金件（RealOEM 46 63 風鏡總成圖組）。",
+      "verified": false,
+      "source": "BMW K1300R (K43) RealOEM Group 46 63"
+    }
+  }
+}

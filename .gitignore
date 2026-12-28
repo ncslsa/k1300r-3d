@@ -1,0 +1,17 @@
+# Private reference photos (contain real license plate)
+refs/
+cutouts/
+
+# Huge intermediate render frames & scratch experiments
+renders/video_frames/
+track_a_ai/
+track_b_free/
+
+# Blender & Python temporary files
+*.blend1
+__pycache__/
+*.py[cod]
+
+# Wrangler & OS metadata
+.wrangler/
+.DS_Store

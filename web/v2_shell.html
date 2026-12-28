@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BMW K1300R V2 精雕 3D 爆炸圖 × RealOEM 11 碼原廠料號</title>
+<script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+<style>
+  :root {
+    --background: #0b0f17;
+    --card: #131a26;
+    --border: #2f3b52;
+    --foreground: #f8fafc;
+    --muted-foreground: #cbd5e1;
+    --placeholder: #94a3b8;
+    --primary: #38bdf8;
+    --primary-foreground: #06131f;
+    --secondary: #1e293b;
+    --secondary-foreground: #f1f5f9;
+  }
+  html, body {
+    margin: 0; padding: 0; height: 100%; height: 100dvh; overflow: hidden;
+    background: #0b0f17; color: #f8fafc;
+  }
+  canvas { display: block; touch-action: none; }
+  input[type="range"] { -webkit-appearance: none; appearance: none; height: 7px; border-radius: 999px; outline: none; background: #334155; }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%;
+    background: #38bdf8; border: 2px solid #ffffff; cursor: pointer; box-shadow: 0 1px 6px rgba(0,0,0,0.6);
+  }
+  .stage-bar-seg { transition: opacity .2s, background-color .2s; }
+  .panel-scroll::-webkit-scrollbar { width: 6px; }
+  .panel-scroll::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.45); border-radius: 999px; }
+  .ui-surface { background: #131a26; color: #f8fafc; border-color: #2f3b52; }
+  .ui-subtle { color: #cbd5e1; }
+</style>
+</head>
+<body class="bg-[#0b0f17] text-[#f8fafc] antialiased select-none">
+<div class="flex flex-col md:flex-row h-full w-full overflow-hidden">
+
+  <!-- LEFT / MAIN 3D VIEWPORT -->
+  <div class="relative flex-1 min-h-[46vh] md:min-h-0 min-w-0 bg-[#121721] overflow-hidden">
+    <canvas id="glCanvas" class="w-full h-full cursor-grab active:cursor-grabbing"></canvas>
+
+    <!-- Top-Left Title Badge -->
+    <div class="pointer-events-none absolute top-3 left-3 flex flex-col gap-1.5 max-w-[66%] sm:max-w-[74%]">
+      <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0f172a] border border-[#334155] shadow-lg">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+        <span data-i18n="hudTitle" class="text-xs font-bold tracking-wide text-[#f8fafc]">BMW K1300R (K43) V2 精雕 3D 爆炸圖</span>
+        <span id="badgeMode" class="text-xs px-1.5 py-0.5 rounded bg-[#1e293b] text-[#38bdf8] border border-[#334155] font-mono">整車總成</span>
+      </div>
+      <div data-i18n="hudHint" class="hidden sm:flex items-center gap-2 text-xs text-[#e2e8f0] px-2.5 py-1 rounded bg-[#0f172a]/90 border border-[#334155] w-fit">
+        左鍵旋轉 · 滾輪／雙指縮放 · 右鍵平移 · 點擊任意零件顯示 BMW 11 碼原廠料號
+      </div>
+    </div>
+
+    <!-- Top-Right Quick Actions (Language Toggle + Mobile Panel Toggle) -->
+    <div class="absolute top-3 right-3 z-20 flex items-center gap-1.5">
+      <div class="inline-flex items-center p-0.5 rounded-lg bg-[#0f172a] border border-[#475569] shadow-lg" role="group" aria-label="Language switch">
+        <button type="button" data-lang="zh" class="lang-btn text-xs px-2 py-1 rounded-md font-bold transition">繁中</button>
+        <button type="button" data-lang="en" class="lang-btn text-xs px-2 py-1 rounded-md font-bold transition">EN</button>
+      </div>
+      <button id="mobileToggle" data-i18n="mobileToggle" class="md:hidden px-3 py-1.5 rounded-lg bg-[#0f172a] border border-[#475569] text-xs font-semibold text-[#f8fafc] shadow-lg">
+        控制台 / 料號
+      </button>
+    </div>
+
+    <!-- Selected Part Floating Inspector Card (with Verified 11-Digit RealOEM Number!) -->
+    <div id="partCard" class="hidden absolute left-3 bottom-14 sm:bottom-16 z-10 w-[calc(100%-1.5rem)] sm:w-96 p-3.5 rounded-xl bg-[#0f172a] border border-[#475569] shadow-2xl">
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span id="partOemNum" class="text-xs font-mono px-2 py-0.5 rounded bg-[#0c4a6e] text-[#7dd3fc] border border-[#0284c7] font-bold">11 12 7 716 528</span>
+            <span id="partVerified" class="text-xs px-1.5 py-0.5 rounded bg-[#064e3b] text-[#6ee7b7] border border-[#059669] font-medium">✓ RealOEM K43</span>
+            <button id="btnCopyOem" class="text-xs px-2 py-0.5 rounded bg-[#1e293b] text-[#f8fafc] border border-[#475569] hover:bg-[#334155]">複製料號</button>
+          </div>
+          <h3 id="partTitle" class="text-sm font-bold text-[#f8fafc] mt-1.5 truncate">零件名稱</h3>
+          <div id="partNameEn" class="text-xs text-[#cbd5e1] font-mono truncate"></div>
+        </div>
+        <button id="closePartCard" class="text-xs px-2 py-0.5 rounded bg-[#1e293b] hover:bg-[#334155] text-[#f8fafc] shrink-0">✕</button>
+      </div>
+      <div id="partSpec" class="text-xs text-[#f1f5f9] mt-2 px-2.5 py-1.5 rounded bg-[#1e293b] border border-[#334155]"></div>
+      <p id="partDesc" class="text-xs text-[#cbd5e1] mt-1.5 leading-relaxed"></p>
+      <div class="flex items-center justify-between text-xs text-[#cbd5e1] mt-2 pt-1.5 border-t border-[#334155]">
+        <span id="partGroupTag">圖號群組</span>
+        <span id="partSource" class="truncate max-w-[65%]"></span>
+      </div>
+    </div>
+
+    <!-- Bottom Multi-Stage Exploded Timeline Bar -->
+    <div class="absolute bottom-3 left-3 right-3 pointer-events-none flex flex-col gap-1">
+      <div class="flex items-center justify-between text-xs px-2 py-0.5 rounded bg-[#0f172a]/85 text-[#f8fafc] font-mono">
+        <span id="stageLabel" class="truncate pr-2">組裝狀態 (0%)</span>
+        <span id="statsLabel" class="shrink-0 text-[#7dd3fc]">63 組機構</span>
+      </div>
+      <div class="w-full h-2.5 rounded-full bg-[#0f172a] p-0.5 flex gap-1 overflow-hidden border border-[#334155]">
+        <div id="seg1" class="stage-bar-seg flex-1 rounded-l-full bg-sky-400/25"></div>
+        <div id="seg2" class="stage-bar-seg flex-1 bg-emerald-400/25"></div>
+        <div id="seg3" class="stage-bar-seg flex-1 bg-amber-400/25"></div>
+        <div id="seg4" class="stage-bar-seg flex-1 rounded-r-full bg-rose-400/25"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL: TABBED CONTROL + 11-DIGIT REALOEM CATALOG -->
+  <aside id="sidePanel" class="hidden md:flex flex-col w-full md:w-84 lg:w-96 max-h-[54vh] md:max-h-full bg-[#131a26] text-[#f8fafc] border-t md:border-t-0 md:border-l border-[#2f3b52] overflow-hidden shrink-0">
+    <!-- Panel Header + Tabs -->
+    <div class="px-3.5 pt-3 pb-2 border-b border-[#2f3b52] space-y-2.5 bg-[#0f172a]">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h2 data-i18n="panelTitle" class="text-sm font-bold text-[#f8fafc]">K1300R V2 爆炸圖系統</h2>
+          <p data-i18n="panelSubtitle" class="text-xs text-[#cbd5e1]">63 組精雕分件 · 20 件引擎拆解 · 11 碼 RealOEM</p>
+        </div>
+        <button id="btnReset" data-i18n="btnReset" class="text-xs px-2.5 py-1 rounded-md bg-[#1e293b] text-[#f8fafc] border border-[#475569] hover:bg-[#334155] font-medium shrink-0">重置</button>
+      </div>
+      <div class="grid grid-cols-2 gap-1 p-1 rounded-lg bg-[#131a26] border border-[#334155]">
+        <button id="tabCtrl" data-i18n="tabCtrl" class="text-xs py-1.5 rounded-md font-semibold transition">爆炸圖控制</button>
+        <button id="tabOem" data-i18n="tabOem" class="text-xs py-1.5 rounded-md font-semibold transition">RealOEM 料號清冊</button>
+      </div>
+    </div>
+
+    <!-- TAB 1: CONTROLS -->
+    <div id="paneCtrl" class="panel-scroll flex-1 overflow-y-auto p-3.5 space-y-3.5 text-[#f8fafc]">
+      <div>
+        <div data-i18n="secSystem" class="text-xs font-semibold text-[#cbd5e1] mb-1.5">檢視系統（可單獨進入 20 件引擎爆炸圖）</div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button data-mode="full" data-i18n="modeFull" class="mode-btn text-xs py-2 px-2 rounded-lg border font-medium transition">整車總成 (63件)</button>
+          <button data-mode="engine" data-i18n="modeEngine" class="mode-btn text-xs py-2 px-2 rounded-lg border font-medium transition">55° 直列四缸 (20件)</button>
+          <button data-mode="front" data-i18n="modeFront" class="mode-btn text-xs py-2 px-2 rounded-lg border font-medium transition">前懸吊 Duolever</button>
+          <button data-mode="rear" data-i18n="modeRear" class="mode-btn text-xs py-2 px-2 rounded-lg border font-medium transition">單搖臂 Paralever</button>
+          <button data-mode="body" data-i18n="modeBody" class="mode-btn text-xs py-2 px-2 rounded-lg border font-medium transition">精雕碳纖殼＋側箱</button>
+          <button data-mode="exhaust" data-i18n="modeExhaust" class="mode-btn text-xs py-2 px-2 rounded-lg border font-medium transition">兄弟管＋鋁車架</button>
+        </div>
+      </div>
+
+      <!-- Explosion Slider -->
+      <div class="p-3 rounded-xl bg-[#0f172a] border border-[#334155] space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <span data-i18n="explodeLabel" class="font-semibold text-[#f8fafc]">爆炸程度</span>
+          <span id="explodePct" class="font-mono font-bold text-[#38bdf8]">0%</span>
+        </div>
+        <input id="explodeSlider" type="range" min="0" max="100" value="0" class="w-full" />
+        <div class="grid grid-cols-2 gap-1.5 pt-0.5">
+          <button id="btnPlayExplode" data-i18n="btnExplode" class="text-xs py-1.5 px-2.5 rounded-lg bg-[#38bdf8] text-[#06131f] font-bold hover:opacity-90">▶ 一鍵炸開</button>
+          <button id="btnCollapse" data-i18n="btnCollapse" class="text-xs py-1.5 px-2.5 rounded-lg bg-[#1e293b] text-[#f8fafc] border border-[#475569] font-medium hover:bg-[#334155]">↺ 恢復組裝</button>
+        </div>
+      </div>
+
+      <!-- Removable BMW Sport Panniers (1C) -->
+      <div class="p-3 rounded-xl bg-[#0f172a] border border-[#334155] space-y-2">
+        <div class="flex items-center justify-between">
+          <span data-i18n="pannierTitle" class="text-xs font-semibold text-[#f8fafc]">BMW Sport 原廠雙側箱</span>
+          <span id="pannierStatus" class="text-xs font-mono text-[#7dd3fc]">已拆除</span>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button id="btnPannierOff" data-i18n="btnPannierOff" class="text-xs py-1.5 rounded-lg border font-medium transition">街車模式（拆箱）</button>
+          <button id="btnPannierOn" data-i18n="btnPannierOn" class="text-xs py-1.5 rounded-lg border font-medium transition">旅行模式（裝箱）</button>
+        </div>
+      </div>
+
+      <!-- Camera Presets -->
+      <div>
+        <div data-i18n="secCam" class="text-xs font-semibold text-[#cbd5e1] mb-1.5">快速視角</div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button data-cam="frontRight" data-i18n="camFrontRight" class="cam-btn text-xs py-1.5 rounded-md bg-[#1e293b] text-[#f8fafc] border border-[#334155] hover:bg-[#334155]">右前 45°</button>
+          <button data-cam="right" data-i18n="camRight" class="cam-btn text-xs py-1.5 rounded-md bg-[#1e293b] text-[#f8fafc] border border-[#334155] hover:bg-[#334155]">右側兄弟管</button>
+          <button data-cam="left" data-i18n="camLeft" class="cam-btn text-xs py-1.5 rounded-md bg-[#1e293b] text-[#f8fafc] border border-[#334155] hover:bg-[#334155]">左側單搖臂</button>
+          <button data-cam="front" data-i18n="camFront" class="cam-btn text-xs py-1.5 rounded-md bg-[#1e293b] text-[#f8fafc] border border-[#334155] hover:bg-[#334155]">正前雙眼燈</button>
+          <button data-cam="rear" data-i18n="camRear" class="cam-btn text-xs py-1.5 rounded-md bg-[#1e293b] text-[#f8fafc] border border-[#334155] hover:bg-[#334155]">車尾紅牌</button>
+          <button data-cam="top" data-i18n="camTop" class="cam-btn text-xs py-1.5 rounded-md bg-[#1e293b] text-[#f8fafc] border border-[#334155] hover:bg-[#334155]">油箱俯視</button>
+        </div>
+      </div>
+
+      <!-- Switches & Lighting -->
+      <div class="space-y-2 pt-1.5 border-t border-[#2f3b52]">
+        <label class="flex items-center justify-between text-xs cursor-pointer py-0.5">
+          <span data-i18n="optRotate" class="text-[#f8fafc]">自動 360° 旋轉展示</span>
+          <input id="chkAutoRotate" type="checkbox" checked class="accent-[#38bdf8] w-4 h-4" />
+        </label>
+        <label class="flex items-center justify-between text-xs cursor-pointer py-0.5">
+          <span data-i18n="optLights" class="text-[#f8fafc]">頭燈、LED 霧燈與紅尾燈</span>
+          <input id="chkLights" type="checkbox" checked class="accent-[#38bdf8] w-4 h-4" />
+        </label>
+        <label class="flex items-center justify-between text-xs cursor-pointer py-0.5">
+          <span data-i18n="optWireframe" class="text-[#f8fafc]">工程線框模式（拓撲檢視）</span>
+          <input id="chkWireframe" type="checkbox" class="accent-[#38bdf8] w-4 h-4" />
+        </label>
+        <div class="pt-1">
+          <div data-i18n="secEnv" class="text-xs text-[#cbd5e1] mb-1.5">展間光影環境</div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button data-env="studio" data-i18n="envStudio" class="env-btn text-xs py-1.5 rounded-md border font-medium">冷光棚燈</button>
+            <button data-env="warm" data-i18n="envWarm" class="env-btn text-xs py-1.5 rounded-md border font-medium">暖金展間</button>
+            <button data-env="dark" data-i18n="envDark" class="env-btn text-xs py-1.5 rounded-md border font-medium">暗黑金油</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: SEARCHABLE 11-DIGIT BMW REALOEM PARTS CATALOG -->
+    <div id="paneOem" class="hidden flex-1 flex-col min-h-0 overflow-hidden bg-[#131a26]">
+      <div class="p-3 border-b border-[#2f3b52] space-y-2 bg-[#0f172a]">
+        <input id="oemSearch" type="text" placeholder="搜尋中文名、英文或 11 碼料號 (例: 23 00 / 離合器)..."
+               class="w-full px-2.5 py-1.5 text-xs rounded-lg bg-[#1e293b] border border-[#475569] text-[#f8fafc] placeholder:text-[#94a3b8] outline-none focus:border-[#38bdf8]" />
+        <div class="flex items-center justify-between text-xs text-[#cbd5e1]">
+          <span id="oemCount">共 63 組零件</span>
+          <span data-i18n="oemHint">點選項目即高亮對應 3D 零件</span>
+        </div>
+      </div>
+      <div id="oemList" class="panel-scroll flex-1 overflow-y-auto divide-y divide-[#2f3b52]"></div>
+    </div>
+  </aside>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // INJECTED VERIFIED BMW K1300R (K43) 11-DIGIT REALOEM DATABASE
+  const REALOEM_DB = /*__REALOEM_JSON__*/;
+
+  // =========================================================================
+  // 1. LINEAR ALGEBRA
+  // =========================================================================
+  const V3 = {
+    add: (a, b) => [a[0]+b[0], a[1]+b[1], a[2]+b[2]],
+    sub: (a, b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]],
+    mul: (a, s) => [a[0]*s, a[1]*s, a[2]*s],
+    dot: (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2],
+    cross: (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]],
+    len: (a) => Math.hypot(a[0], a[1], a[2]),
+    norm: (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0]/l, a[1]/l, a[2]/l]; },
+  };
+  function mat4Identity() { return new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]); }
+  function mat4Mul(a, b) {
+    const o = new Float32Array(16);
+    for (let c=0;c<4;c++) for (let r=0;r<4;r++) o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];
+    return o;
+  }
+  function mat4Persp(fovy, aspect, near, far) {
+    const f = 1/Math.tan(fovy*0.5), nf = 1/(near-far);
+    return new Float32Array([f/aspect,0,0,0, 0,f,0,0, 0,0,(far+near)*nf,-1, 0,0,2*far*near*nf,0]);
+  }
+  function mat4LookAt(eye, target, up) {
+    const z = V3.norm(V3.sub(eye, target)), x = V3.norm(V3.cross(up, z)), y = V3.cross(z, x);
+    return new Float32Array([x[0],y[0],z[0],0, x[1],y[1],z[1],0, x[2],y[2],z[2],0, -V3.dot(x,eye),-V3.dot(y,eye),-V3.dot(z,eye),1]);
+  }
+  function mat4Translate(x, y, z) { return new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, x,y,z,1]); }
+  function mat4Invert(m) {
+    const inv = new Float32Array(16);
+    inv[0]=m[5]*m[10]*m[15]-m[5]*m[11]*m[14]-m[9]*m[6]*m[15]+m[9]*m[7]*m[14]+m[13]*m[6]*m[11]-m[13]*m[7]*m[10];
+    inv[4]=-m[4]*m[10]*m[15]+m[4]*m[11]*m[14]+m[8]*m[6]*m[15]-m[8]*m[7]*m[14]-m[12]*m[6]*m[11]+m[12]*m[7]*m[10];
+    inv[8]=m[4]*m[9]*m[15]-m[4]*m[11]*m[13]-m[8]*m[5]*m[15]+m[8]*m[7]*m[13]+m[12]*m[5]*m[11]-m[12]*m[7]*m[9];
+    inv[12]=-m[4]*m[9]*m[14]+m[4]*m[10]*m[13]+m[8]*m[5]*m[14]-m[8]*m[6]*m[13]-m[12]*m[5]*m[10]+m[12]*m[6]*m[9];
+    inv[1]=-m[1]*m[10]*m[15]+m[1]*m[11]*m[14]+m[9]*m[2]*m[15]-m[9]*m[3]*m[14]-m[13]*m[2]*m[11]+m[13]*m[3]*m[10];
+    inv[5]=m[0]*m[10]*m[15]-m[0]*m[11]*m[14]-m[8]*m[2]*m[15]+m[8]*m[3]*m[14]+m[12]*m[2]*m[11]-m[12]*m[3]*m[10];
+    inv[9]=-m[0]*m[9]*m[15]+m[0]*m[11]*m[13]+m[8]*m[1]*m[15]-m[8]*m[3]*m[13]-m[12]*m[1]*m[11]+m[12]*m[3]*m[9];
+    inv[13]=m[0]*m[9]*m[14]-m[0]*m[10]*m[13]-m[8]*m[1]*m[14]+m[8]*m[2]*m[13]+m[12]*m[1]*m[10]-m[12]*m[2]*m[9];
+    inv[2]=m[1]*m[6]*m[15]-m[1]*m[7]*m[14]-m[5]*m[2]*m[15]+m[5]*m[3]*m[14]+m[13]*m[2]*m[7]-m[13]*m[3]*m[6];
+    inv[6]=-m[0]*m[6]*m[15]+m[0]*m[7]*m[14]+m[4]*m[2]*m[15]-m[4]*m[3]*m[14]-m[12]*m[2]*m[7]+m[12]*m[3]*m[6];
+    inv[10]=m[0]*m[5]*m[15]-m[0]*m[7]*m[13]-m[4]*m[1]*m[15]+m[4]*m[3]*m[13]+m[12]*m[1]*m[7]-m[12]*m[3]*m[5];
+    inv[14]=-m[0]*m[5]*m[14]+m[0]*m[6]*m[13]+m[4]*m[1]*m[14]-m[4]*m[2]*m[13]-m[12]*m[1]*m[6]+m[12]*m[2]*m[5];
+    inv[3]=-m[1]*m[6]*m[11]+m[1]*m[7]*m[10]+m[5]*m[2]*m[11]-m[5]*m[3]*m[10]-m[9]*m[2]*m[7]+m[9]*m[3]*m[6];
+    inv[7]=m[0]*m[6]*m[11]-m[0]*m[7]*m[10]-m[4]*m[2]*m[11]+m[4]*m[3]*m[10]+m[8]*m[2]*m[7]-m[8]*m[3]*m[6];
+    inv[11]=-m[0]*m[5]*m[11]+m[0]*m[7]*m[9]+m[4]*m[1]*m[11]-m[4]*m[3]*m[9]-m[8]*m[1]*m[7]+m[8]*m[3]*m[5];
+    inv[15]=m[0]*m[5]*m[10]-m[0]*m[6]*m[9]-m[4]*m[1]*m[10]+m[4]*m[2]*m[9]+m[8]*m[1]*m[6]-m[8]*m[2]*m[5];
+    let det = m[0]*inv[0]+m[1]*inv[4]+m[2]*inv[8]+m[3]*inv[12];
+    if (Math.abs(det)<1e-8) return mat4Identity();
+    det = 1/det; for (let i=0;i<16;i++) inv[i]*=det;
+    return inv;
+  }
+
+  // =========================================================================
+  // 2. WEBGL2 PBR ENGINE
+  // =========================================================================
+  const canvas = document.getElementById('glCanvas');
+  const gl = canvas.getContext('webgl2', { antialias: true, alpha: false });
+  if (!gl) {
+    canvas.parentElement.innerHTML = '<div class="p-8 text-center text-sm text-rose-400">此瀏覽器不支援 WebGL2。</div>';
+    return;
+  }
+
+  const VS = `#version 300 es
+  precision highp float;
+  layout(location=0) in vec3 aPos;
+  layout(location=1) in vec3 aNorm;
+  layout(location=2) in vec2 aUV;
+  uniform mat4 uProj, uView, uModel;
+  out vec3 vWorldPos, vNormal;
+  out vec2 vUV;
+  void main() {
+    vec4 wp = uModel * vec4(aPos, 1.0);
+    vWorldPos = wp.xyz;
+    vNormal = normalize(mat3(uModel) * aNorm);
+    vUV = aUV;
+    gl_Position = uProj * uView * wp;
+  }`;
+
+  const FS = `#version 300 es
+  precision highp float;
+  in vec3 vWorldPos, vNormal;
+  in vec2 vUV;
+  uniform vec3 uCamPos, uBaseColor, uEmissive;
+  uniform float uMetallic, uRoughness, uClearcoat, uAlpha, uHighlight;
+  uniform int uUseTex, uEnvMode, uWireframe;
+  uniform sampler2D uTex;
+  uniform vec2 uUVScale;
+  out vec4 outColor;
+  const float PI = 3.14159265;
+
+  vec3 sampleStudioEnv(vec3 R, float rough, int mode) {
+    float y = clamp(R.y, -1.0, 1.0);
+    vec3 sky, horizon, floorCol, keyStrip;
+    if (mode == 1) {
+      sky = vec3(0.28,0.24,0.20); horizon = vec3(0.55,0.45,0.34); floorCol = vec3(0.11,0.09,0.08); keyStrip = vec3(2.4,2.0,1.55);
+    } else if (mode == 2) {
+      sky = vec3(0.06,0.08,0.11); horizon = vec3(0.18,0.22,0.27); floorCol = vec3(0.03,0.035,0.045); keyStrip = vec3(2.9,3.05,3.3);
+    } else {
+      sky = vec3(0.20,0.25,0.31); horizon = vec3(0.42,0.48,0.56); floorCol = vec3(0.12,0.14,0.17); keyStrip = vec3(2.3,2.45,2.65);
+    }
+    vec3 base = y > 0.0 ? mix(horizon, sky, pow(y, 0.6)) : mix(horizon * 0.65, floorCol, pow(-y, 0.45));
+    float s1 = smoothstep(0.68 - rough*0.35, 0.94, R.y) * smoothstep(0.55 + rough*0.3, 0.12, abs(R.z));
+    float s2 = smoothstep(0.55 - rough*0.3, 0.92, dot(normalize(R), normalize(vec3(-0.7, 0.45, 0.55))));
+    float s3 = smoothstep(0.60 - rough*0.3, 0.95, dot(normalize(R), normalize(vec3(0.75, 0.35, -0.55))));
+    return base + keyStrip * (s1 * 0.95 + s2 * 0.55 + s3 * 0.45) * (1.0 - rough * 0.58);
+  }
+  float D_GGX(float NdotH, float r) { float a=r*r, a2=a*a, d=NdotH*NdotH*(a2-1.0)+1.0; return a2/(PI*d*d+1e-5); }
+  float G_Schlick(float NdotV, float NdotL, float r) { float k=(r+1.0); k=k*k/8.0; return (NdotV/(NdotV*(1.0-k)+k))*(NdotL/(NdotL*(1.0-k)+k)); }
+  vec3 F_Schlick(float cosT, vec3 F0) { return F0 + (1.0 - F0) * pow(clamp(1.0 - cosT, 0.0, 1.0), 5.0); }
+
+  void main() {
+    if (uWireframe == 1) { outColor = vec4(0.32, 0.80, 0.96, 1.0); return; }
+    vec3 N = normalize(vNormal);
+    if (!gl_FrontFacing) N = -N;
+    vec3 V = normalize(uCamPos - vWorldPos);
+    float NdotV = max(dot(N, V), 0.001);
+    vec3 albedo = uBaseColor;
+    if (uUseTex == 1) albedo = pow(texture(uTex, vUV * uUVScale).rgb, vec3(2.2));
+    float rough = clamp(uRoughness, 0.05, 0.98);
+    vec3 F0 = mix(vec3(0.04), albedo, uMetallic);
+
+    vec3 Ldir[3]; vec3 Lcol[3];
+    Ldir[0] = normalize(vec3(0.55, 0.85, 0.65));   Lcol[0] = uEnvMode==1 ? vec3(2.8,2.45,2.05) : vec3(2.5,2.55,2.65);
+    Ldir[1] = normalize(vec3(-0.75, 0.55, -0.55)); Lcol[1] = vec3(1.25, 1.45, 1.85);
+    Ldir[2] = normalize(vec3(0.15, -0.35, -0.90)); Lcol[2] = vec3(0.55, 0.60, 0.68);
+
+    vec3 Lo = vec3(0.0);
+    for (int i = 0; i < 3; i++) {
+      vec3 L = Ldir[i], H = normalize(V + L);
+      float NdotL = max(dot(N, L), 0.0), NdotH = max(dot(N, H), 0.0), HdotV = max(dot(H, V), 0.0);
+      if (NdotL > 0.0) {
+        vec3 F = F_Schlick(HdotV, F0);
+        vec3 spec = (D_GGX(NdotH, rough) * G_Schlick(NdotV, NdotL, rough) * F) / (4.0 * NdotV * NdotL + 0.001);
+        Lo += ((1.0 - F) * (1.0 - uMetallic) * albedo / PI + spec) * Lcol[i] * NdotL;
+        if (uClearcoat > 0.05) {
+          float Dc = D_GGX(NdotH, 0.08), Fc = 0.04 + 0.96 * pow(1.0 - HdotV, 5.0);
+          Lo += vec3(Dc * Fc * 0.28 * uClearcoat) * Lcol[i] * NdotL;
+        }
+      }
+    }
+    vec3 R = reflect(-V, N), Fenv = F_Schlick(NdotV, F0);
+    vec3 ambient = (1.0 - Fenv) * (1.0 - uMetallic) * albedo * sampleStudioEnv(N, 0.92, uEnvMode) * 0.55
+                 + Fenv * sampleStudioEnv(R, rough, uEnvMode) * (1.0 - rough * 0.55);
+    if (uClearcoat > 0.05) {
+      ambient += sampleStudioEnv(R, 0.07, uEnvMode) * (0.04 + 0.96 * pow(1.0 - NdotV, 5.0)) * uClearcoat * 0.72;
+    }
+    vec3 color = ambient + Lo + uEmissive;
+    if (uHighlight > 0.01) {
+      color = mix(color, vec3(0.22, 0.78, 1.0) * 1.45, uHighlight * (0.28 + 0.55 * pow(1.0 - NdotV, 2.2)));
+    }
+    color = (color * (2.51 * color + 0.03)) / (color * (2.43 * color + 0.59) + 0.14);
+    outColor = vec4(pow(clamp(color, 0.0, 1.0), vec3(1.0 / 2.2)), uAlpha);
+  }`;
+
+  function compileShader(type, src) {
+    const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compileShader(gl.VERTEX_SHADER, VS));
+  gl.attachShader(prog, compileShader(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);
+  const U = {};
+  ['uProj','uView','uModel','uCamPos','uBaseColor','uMetallic','uRoughness','uClearcoat',
+   'uAlpha','uEmissive','uHighlight','uUseTex','uTex','uUVScale','uEnvMode','uWireframe']
+    .forEach(k => U[k] = gl.getUniformLocation(prog, k));
+
+  // =========================================================================
+  // 3. PROCEDURAL PBR CANVAS TEXTURES
+  // =========================================================================
+  function makeCanvasTex(w, h, drawFn, repeat=true) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    drawFn(c.getContext('2d'), w, h);
+    const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+    return tex;
+  }
+  function drawBmwRoundel(ctx, cx, cy, r) {
+    ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fillStyle='#cdd3d9'; ctx.fill();
+    ctx.beginPath(); ctx.arc(cx,cy,r*0.91,0,Math.PI*2); ctx.fillStyle='#101215'; ctx.fill();
+    ctx.beginPath(); ctx.arc(cx,cy,r*0.62,0,Math.PI*2); ctx.fillStyle='#f5f7fa'; ctx.fill();
+    ctx.fillStyle='#0d6ec9';
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,r*0.61,Math.PI,Math.PI*1.5); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,r*0.61,0,Math.PI*0.5); ctx.closePath(); ctx.fill();
+    ctx.fillStyle='#eef2f6'; ctx.font=`bold ${Math.round(r*0.24)}px sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText('B',cx-r*0.44,cy-r*0.60); ctx.fillText('M',cx,cy-r*0.76); ctx.fillText('W',cx+r*0.44,cy-r*0.60);
+  }
+  const TEX = {
+    carbon: makeCanvasTex(256,256,(ctx,w,h)=>{
+      const cell=16;
+      for(let y=0;y<h;y+=cell) for(let x=0;x<w;x+=cell){
+        const warp=(((x/cell)+(y/cell))%4)<2;
+        const g=warp?ctx.createLinearGradient(x,y,x,y+cell):ctx.createLinearGradient(x,y,x+cell,y);
+        g.addColorStop(0,warp?'#131518':'#0d0f12'); g.addColorStop(0.5,warp?'#3d4248':'#292d33'); g.addColorStop(1,warp?'#131518':'#0d0f12');
+        ctx.fillStyle=g; ctx.fillRect(x,y,cell,cell);
+      }
+    }, true),
+    plate: makeCanvasTex(512,290,(ctx,w,h)=>{
+      const g=ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,'#d42525'); g.addColorStop(1,'#a81818');
+      ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+      ctx.strokeStyle='#f8fafc'; ctx.lineWidth=10; ctx.strokeRect(12,12,w-24,h-24);
+      [[88,38],[w-88,38],[88,h-38],[w-88,h-38]].forEach(([bx,by])=>{ctx.beginPath();ctx.arc(bx,by,11,0,Math.PI*2);ctx.fillStyle='#d4d8dd';ctx.fill();});
+      ctx.fillStyle='#ffffff'; ctx.font='bold 116px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.shadowColor='rgba(0,0,0,0.35)'; ctx.shadowBlur=4; ctx.shadowOffsetY=3; ctx.fillText('K1300R',w/2,h/2+6);
+    }, false),
+    sideFairing: makeCanvasTex(512,256,(ctx,w,h)=>{
+      ctx.fillStyle='#33383d'; ctx.fillRect(0,0,w,h);
+      [[115,90],[135,115],[155,140],[105,125]].forEach(([x,y])=>{ctx.beginPath();ctx.arc(x,y,8,0,Math.PI*2);ctx.fillStyle='#24282c';ctx.fill();});
+      drawBmwRoundel(ctx,350,84,46);
+      ctx.fillStyle='#f1f5f9'; ctx.font='bold 46px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillText('K1300R',330,174);
+    }, false),
+    exhaustTBR: makeCanvasTex(512,256,(ctx,w,h)=>{
+      ctx.fillStyle='#b0aaa0'; ctx.fillRect(0,0,w,h);
+      for(let y=0;y<h;y+=2){ctx.fillStyle=y%4===0?'rgba(255,255,255,0.06)':'rgba(0,0,0,0.05)';ctx.fillRect(0,y,w,1);}
+      ctx.fillStyle='#8c877f'; ctx.fillRect(0,0,22,h); ctx.fillRect(w-22,0,22,h);
+      ctx.fillStyle='#18181b'; ctx.fillRect(72,96,158,54);
+      ctx.strokeStyle='#e5e7eb'; ctx.lineWidth=3; ctx.strokeRect(72,96,158,54);
+      ctx.fillStyle='#facc15'; ctx.font='bold 17px sans-serif'; ctx.textAlign='left'; ctx.fillText('Two Brothers',94,120);
+      ctx.fillStyle='#ffffff'; ctx.font='bold 13px sans-serif'; ctx.fillText('Racing',124,139);
+    }, false),
+    oilGuard: makeCanvasTex(512,210,(ctx,w,h)=>{
+      ctx.fillStyle='#d4d9df'; ctx.fillRect(0,0,w,h);
+      ctx.strokeStyle='#8d949c'; ctx.lineWidth=8; ctx.strokeRect(6,6,w-12,h-12);
+      ctx.strokeStyle='#15181c'; ctx.lineWidth=12;
+      for(let i=0;i<8;i++){
+        const ox=36+i*23, rx=w-36-i*23;
+        ctx.beginPath();ctx.moveTo(ox,28);ctx.lineTo(ox+50,h-28);ctx.stroke();
+        ctx.beginPath();ctx.moveTo(rx,28);ctx.lineTo(rx-50,h-28);ctx.stroke();
+      }
+    }, false),
+    rotor: makeCanvasTex(512,512,(ctx,w,h)=>{
+      const cx=w/2,cy=h/2; ctx.fillStyle='#bfc5cc'; ctx.fillRect(0,0,w,h);
+      for(let r=155;r<252;r+=3){ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.strokeStyle=r%6===0?'rgba(255,255,255,0.16)':'rgba(0,0,0,0.09)';ctx.lineWidth=1.5;ctx.stroke();}
+      ctx.beginPath();ctx.arc(cx,cy,156,0,Math.PI*2);ctx.fillStyle='#2c3035';ctx.fill();
+      for(let i=0;i<10;i++){const a=i*Math.PI*2/10;ctx.beginPath();ctx.arc(cx+Math.cos(a)*159,cy+Math.sin(a)*159,11,0,Math.PI*2);ctx.fillStyle='#b4a583';ctx.fill();}
+      [184,208,232].forEach((rad,ri)=>{for(let i=0;i<28;i++){const a=(i+ri*0.33)*Math.PI*2/28;ctx.beginPath();ctx.arc(cx+Math.cos(a)*rad,cy+Math.sin(a)*rad,4.8,0,Math.PI*2);ctx.fillStyle='#15181c';ctx.fill();}});
+    }, false),
+    tire: makeCanvasTex(256,256,(ctx,w,h)=>{
+      ctx.fillStyle='#1c1e21'; ctx.fillRect(0,0,w,h); ctx.strokeStyle='#090a0c'; ctx.lineWidth=4;
+      for(let y=0;y<h;y+=32){ctx.beginPath();ctx.moveTo(w*0.46,y+4);ctx.lineTo(w*0.20,y+22);ctx.stroke();ctx.beginPath();ctx.moveTo(w*0.54,y+18);ctx.lineTo(w*0.80,y+34);ctx.stroke();}
+    }, true),
+    wunderlich: makeCanvasTex(256,256,(ctx,w,h)=>{
+      ctx.fillStyle='#181a1d'; ctx.fillRect(0,0,w,h);
+      ctx.beginPath();ctx.arc(128,128,110,0,Math.PI*2);ctx.strokeStyle='#e2e8f0';ctx.lineWidth=7;ctx.stroke();
+      ctx.beginPath();ctx.arc(128,128,74,0,Math.PI*2);ctx.strokeStyle='#94a3b8';ctx.lineWidth=3;ctx.stroke();
+      ctx.fillStyle='#f8fafc';ctx.font='bold 20px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('WUNDERLICH',128,128);
+    }, false),
+  };
+
+  // =========================================================================
+  // 4. V2 EXTENDED PBR MATERIAL PALETTE
+  // =========================================================================
+  const MATS = {
+    paint_green:      { c:[0.07,0.115,0.092], m:0.72, r:0.17, cc:1.0, a:1 },
+    carbon:           { c:[0.12,0.12,0.13],   m:0.20, r:0.21, cc:1.0, a:1, tex:TEX.carbon, uv:[3.5,3.5] },
+    side_fairing:     { c:[0.16,0.17,0.18],   m:0.15, r:0.46, cc:0.2, a:1, tex:TEX.sideFairing, uv:[1,1] },
+    matte_dark_grey:  { c:[0.07,0.075,0.082], m:0.18, r:0.52, cc:0.0, a:1 },
+    frame_silver:     { c:[0.38,0.40,0.43],   m:0.86, r:0.29, cc:0.1, a:1 },
+    alu_bright:       { c:[0.72,0.75,0.78],   m:0.94, r:0.20, cc:0.2, a:1 },
+    engine_black:     { c:[0.032,0.036,0.042],m:0.42, r:0.40, cc:0.1, a:1 },
+    engine_steel:     { c:[0.66,0.70,0.74],   m:0.95, r:0.18, cc:0.2, a:1 },
+    engine_bronze:    { c:[0.72,0.48,0.22],   m:0.90, r:0.24, cc:0.2, a:1 },
+    engine_copper:    { c:[0.82,0.36,0.14],   m:0.94, r:0.25, cc:0.2, a:1 },
+    clutch_friction:  { c:[0.26,0.16,0.09],   m:0.28, r:0.65, cc:0.0, a:1 },
+    ignition_red:     { c:[0.76,0.09,0.07],   m:0.08, r:0.38, cc:0.3, a:1 },
+    ceramic_white:    { c:[0.90,0.90,0.88],   m:0.0,  r:0.18, cc:0.6, a:1 },
+    wheel_dark:       { c:[0.12,0.13,0.145],  m:0.78, r:0.26, cc:0.4, a:1 },
+    tire_rubber:      { c:[0.05,0.055,0.06],  m:0.0,  r:0.82, cc:0.0, a:1, tex:TEX.tire, uv:[2,6] },
+    seat_leather:     { c:[0.035,0.038,0.044],m:0.0,  r:0.54, cc:0.05,a:1 },
+    rubber_grip:      { c:[0.028,0.030,0.034],m:0.0,  r:0.78, cc:0.0, a:1 },
+    exhaust_tbr:      { c:[0.62,0.59,0.54],   m:0.90, r:0.26, cc:0.1, a:1, tex:TEX.exhaustTBR, uv:[1,1] },
+    exhaust_pipe:     { c:[0.48,0.38,0.28],   m:0.92, r:0.28, cc:0.1, a:1 },
+    exhaust_bore:     { c:[0.01,0.01,0.012],  m:0.2,  r:0.90, cc:0.0, a:1 },
+    brake_rotor:      { c:[0.68,0.70,0.72],   m:0.92, r:0.22, cc:0.1, a:1, tex:TEX.rotor, uv:[1,1] },
+    caliper_dark:     { c:[0.09,0.10,0.115],  m:0.82, r:0.28, cc:0.2, a:1 },
+    oil_guard:        { c:[0.74,0.76,0.79],   m:0.88, r:0.24, cc:0.1, a:1, tex:TEX.oilGuard, uv:[1,1] },
+    windscreen:       { c:[0.04,0.05,0.065],  m:0.10, r:0.06, cc:1.0, a:0.56 },
+    headlight_on:     { c:[0.95,0.92,0.85],   m:0.0,  r:0.08, cc:0.8, a:1, em:[1.8, 1.65, 1.32], emOff:[0,0,0] },
+    taillight_red:    { c:[0.68,0.03,0.03],   m:0.0,  r:0.10, cc:0.8, a:1, em:[1.7, 0.10, 0.08], emOff:[0.08,0,0] },
+    orange_reflector: { c:[0.92,0.30,0.02],   m:0.10, r:0.14, cc:1.0, a:1 },
+    plate_k1300r:     { c:[0.75,0.08,0.08],   m:0.22, r:0.28, cc:0.5, a:1, tex:TEX.plate, uv:[1,1] },
+    wunderlich:       { c:[0.08,0.08,0.09],   m:0.35, r:0.35, cc:0.2, a:1, tex:TEX.wunderlich, uv:[1,1] },
+    pannier_shell:    { c:[0.38,0.40,0.43],   m:0.46, r:0.36, cc:0.3, a:1 },
+    pannier_black:    { c:[0.035,0.038,0.044],m:0.08, r:0.56, cc:0.05,a:1 },
+    spring_white:     { c:[0.84,0.86,0.89],   m:0.08, r:0.24, cc:0.7, a:1 },
+    rad_core:         { c:[0.04,0.045,0.052], m:0.70, r:0.50, cc:0.0, a:1 },
+  };
+
+  // =========================================================================
+  // 5. SHARED PARAMETRIC MESH BUILDER (CONTRACT.md Compliant)
+  // =========================================================================
+  function b2gl(p) { return [p[0], p[2], -p[1]]; }
+
+  class MeshBuilder {
+    constructor() { this.p=[]; this.n=[]; this.u=[]; this.idx=[]; }
+    addVert(pos, norm, uv) {
+      const id = this.p.length / 3;
+      this.p.push(pos[0],pos[1],pos[2]); this.n.push(norm[0],norm[1],norm[2]); this.u.push(uv[0],uv[1]);
+      return id;
+    }
+    addQuad(v0, v1, v2, v3, uv0=[0,0], uv1=[1,0], uv2=[1,1], uv3=[0,1]) {
+      const a=b2gl(v0), b=b2gl(v1), c=b2gl(v2), d=b2gl(v3);
+      const n = V3.norm(V3.cross(V3.sub(b,a), V3.sub(d,a)));
+      const i0=this.addVert(a,n,uv0), i1=this.addVert(b,n,uv1), i2=this.addVert(c,n,uv2), i3=this.addVert(d,n,uv3);
+      this.idx.push(i0,i1,i2, i0,i2,i3);
+    }
+    box(center, size, rot=[0,0,0]) {
+      const [sx,sy,sz]=[size[0]*0.5,size[1]*0.5,size[2]*0.5], [rx,ry,rz]=rot;
+      const cx=Math.cos(rx),sxr=Math.sin(rx),cy=Math.cos(ry),syr=Math.sin(ry),cz=Math.cos(rz),szr=Math.sin(rz);
+      const xf=([x,y,z])=>{
+        let y1=y*cx-z*sxr, z1=y*sxr+z*cx, x2=x*cy+z1*syr, z2=-x*syr+z1*cy;
+        return [x2*cz-y1*szr+center[0], x2*szr+y1*cz+center[1], z2+center[2]];
+      };
+      const v=[[-sx,-sy,-sz],[sx,-sy,-sz],[sx,sy,-sz],[-sx,sy,-sz],[-sx,-sy,sz],[sx,-sy,sz],[sx,sy,sz],[-sx,sy,sz]].map(xf);
+      [[0,3,2,1],[4,5,6,7],[0,1,5,4],[2,3,7,6],[1,2,6,5],[3,0,4,7]].forEach(f=>this.addQuad(v[f[0]],v[f[1]],v[f[2]],v[f[3]]));
+    }
+    cyl(p1, p2, r1, r2=r1, segs=20, cap=true) {
+      const d=V3.sub(p2,p1); if (V3.len(d)<1e-6) return;
+      const t=V3.norm(d), up=Math.abs(t[2])<0.9?[0,0,1]:[1,0,0];
+      const u=V3.norm(V3.cross(t,up)), v=V3.cross(u,t), ring1=[], ring2=[];
+      for (let i=0;i<=segs;i++) {
+        const a=2*Math.PI*i/segs, ca=Math.cos(a), sa=Math.sin(a);
+        const dir=[u[0]*ca+v[0]*sa, u[1]*ca+v[1]*sa, u[2]*ca+v[2]*sa];
+        ring1.push([p1[0]+dir[0]*r1, p1[1]+dir[1]*r1, p1[2]+dir[2]*r1]);
+        ring2.push([p2[0]+dir[0]*r2, p2[1]+dir[1]*r2, p2[2]+dir[2]*r2]);
+      }
+      this.loft([ring1,ring2], false, false);
+      if (cap) {
+        const n1=b2gl(V3.mul(t,-1)), n2=b2gl(t);
+        const c1=this.addVert(b2gl(p1),n1,[0.5,0.5]), c2=this.addVert(b2gl(p2),n2,[0.5,0.5]);
+        for (let i=0;i<segs;i++) {
+          const a0=this.addVert(b2gl(ring1[i]),n1,[0.5,0.5]), a1=this.addVert(b2gl(ring1[i+1]),n1,[0.5,0.5]);
+          this.idx.push(c1,a1,a0);
+          const b0=this.addVert(b2gl(ring2[i]),n2,[0.5,0.5]), b1=this.addVert(b2gl(ring2[i+1]),n2,[0.5,0.5]);
+          this.idx.push(c2,b0,b1);
+        }
+      }
+    }
+    sphere(center, scale, segs=20, rings=12, rot=[0,0,0]) {
+      const [rx,ry,rz]=rot, cx=Math.cos(rx),sxr=Math.sin(rx),cy=Math.cos(ry),syr=Math.sin(ry),cz=Math.cos(rz),szr=Math.sin(rz);
+      const xf=([x,y,z])=>{
+        let y1=y*cx-z*sxr, z1=y*sxr+z*cx, x2=x*cy+z1*syr, z2=-x*syr+z1*cy;
+        return [x2*cz-y1*szr+center[0], x2*szr+y1*cz+center[1], z2+center[2]];
+      };
+      const secs=[];
+      for (let r=0;r<=rings;r++){
+        const ph=Math.PI*r/rings, sp=Math.sin(ph), cp=Math.cos(ph), ring=[];
+        for (let s=0;s<=segs;s++){const th=2*Math.PI*s/segs; ring.push(xf([Math.cos(th)*sp*scale[0],Math.sin(th)*sp*scale[1],cp*scale[2]]));}
+        secs.push(ring);
+      }
+      this.loft(secs, false, false);
+    }
+    torus(center, majR, minR, majSeg=40, minSeg=14, axis='Y', aspect=1.0) {
+      const [cx,cy,cz]=center, secs=[];
+      for (let i=0;i<=majSeg;i++){
+        const th=2*Math.PI*i/majSeg, ct=Math.cos(th), st=Math.sin(th), ring=[];
+        for (let j=0;j<=minSeg;j++){
+          const ph=2*Math.PI*j/minSeg, cp=Math.cos(ph), sp=Math.sin(ph), rr=majR+minR*cp, ww=minR*aspect*sp;
+          if(axis==='Y') ring.push([cx+rr*ct, cy+ww, cz+rr*st]);
+          else if(axis==='X') ring.push([cx+ww, cy+rr*ct, cz+rr*st]);
+          else ring.push([cx+rr*ct, cy+rr*st, cz+ww]);
+        }
+        secs.push(ring);
+      }
+      this.loft(secs, false, false);
+    }
+    loft(secs, closedLoop=true, capEnds=false) {
+      const nS=secs.length, nP=secs[0].length, grid=[];
+      for (let i=0;i<nS;i++){
+        const row=[];
+        for (let j=0;j<nP;j++){
+          const p=b2gl(secs[i][j]);
+          const i0=Math.max(0,i-1), i1=Math.min(nS-1,i+1);
+          const j0=closedLoop?(j-1+nP)%nP:Math.max(0,j-1), j1=closedLoop?(j+1)%nP:Math.min(nP-1,j+1);
+          const du=V3.sub(b2gl(secs[i1][j]),b2gl(secs[i0][j])), dv=V3.sub(b2gl(secs[i][j1]),b2gl(secs[i][j0]));
+          let n=V3.cross(du,dv); n=V3.len(n)>1e-7?V3.norm(n):[0,1,0];
+          row.push(this.addVert(p, n, [i/Math.max(1,nS-1), j/Math.max(1,nP-1)]));
+        }
+        grid.push(row);
+      }
+      const maxJ = closedLoop ? nP : nP - 1;
+      for (let i=0;i<nS-1;i++) for (let j=0;j<maxJ;j++){
+        const jn=(j+1)%nP;
+        this.idx.push(grid[i][j],grid[i+1][j],grid[i+1][jn], grid[i][j],grid[i+1][jn],grid[i][jn]);
+      }
+      if (capEnds && closedLoop) {
+        [0,nS-1].forEach((si,ei)=>{
+          let c=[0,0,0]; secs[si].forEach(pt=>{c[0]+=pt[0];c[1]+=pt[1];c[2]+=pt[2];});
+          c=[c[0]/nP,c[1]/nP,c[2]/nP];
+          const norm=b2gl(V3.norm(V3.sub(secs[si===0?0:nS-1][0],secs[si===0?1:nS-2][0])));
+          const cid=this.addVert(b2gl(c),norm,[0.5,0.5]);
+          for (let j=0;j<nP;j++){
+            const jn=(j+1)%nP;
+            const a=this.addVert(b2gl(secs[si][j]),norm,[0.5,0.5]), b=this.addVert(b2gl(secs[si][jn]),norm,[0.5,0.5]);
+            if(ei===0) this.idx.push(cid,b,a); else this.idx.push(cid,a,b);
+          }
+        });
+      }
+    }
+    tube(pts, radii, segs=12, cap=true) {
+      const secs=[];
+      for (let i=0;i<pts.length;i++){
+        const p=pts[i];
+        const t=i===0?V3.norm(V3.sub(pts[1],p)):(i===pts.length-1?V3.norm(V3.sub(p,pts[i-1])):V3.norm(V3.sub(pts[i+1],pts[i-1])));
+        const up=Math.abs(t[2])<0.9?[0,0,1]:[1,0,0], side=V3.norm(V3.cross(t,up)), ortho=V3.cross(side,t);
+        const r=Array.isArray(radii)?radii[i]:radii, ring=[];
+        for (let s=0;s<=segs;s++){
+          const a=2*Math.PI*s/segs, ca=Math.cos(a), sa=Math.sin(a);
+          ring.push([p[0]+(side[0]*ca+ortho[0]*sa)*r, p[1]+(side[1]*ca+ortho[1]*sa)*r, p[2]+(side[2]*ca+ortho[2]*sa)*r]);
+        }
+        secs.push(ring);
+      }
+      this.loft(secs, false, false);
+      if (cap && pts.length>=2) {
+        const r0=Array.isArray(radii)?radii[0]:radii, rN=Array.isArray(radii)?radii[radii.length-1]:radii;
+        this.cyl(pts[0], V3.add(pts[0], V3.mul(V3.norm(V3.sub(pts[1],pts[0])), 0.002)), r0, r0, segs, true);
+        this.cyl(pts[pts.length-1], V3.add(pts[pts.length-1], V3.mul(V3.norm(V3.sub(pts[pts.length-1],pts[pts.length-2])), 0.002)), rN, rN, segs, true);
+      }
+    }
+    helix(p1, p2, coilR, wireR, turns=6, spt=10) {
+      const d=V3.sub(p2,p1), L=V3.len(d), t=V3.norm(d);
+      const up=Math.abs(t[1])<0.9?[0,1,0]:[1,0,0], u=V3.norm(V3.cross(t,up)), v=V3.cross(t,u);
+      const tot=turns*spt, pts=[];
+      for (let i=0;i<=tot;i++){
+        const f=i/tot, a=f*turns*2*Math.PI;
+        pts.push([p1[0]+t[0]*f*L+(u[0]*Math.cos(a)+v[0]*Math.sin(a))*coilR,
+                  p1[1]+t[1]*f*L+(u[1]*Math.cos(a)+v[1]*Math.sin(a))*coilR,
+                  p1[2]+t[2]*f*L+(u[2]*Math.cos(a)+v[2]*Math.sin(a))*coilR]);
+      }
+      this.tube(pts, wireR, 7, false);
+    }
+    panel(p0, p1, p2, p3, thick=0.006) {
+      const n=V3.norm(V3.cross(V3.sub(p1,p0),V3.sub(p3,p0))), off=V3.mul(n,-thick);
+      const b0=V3.add(p0,off), b1=V3.add(p1,off), b2=V3.add(p2,off), b3=V3.add(p3,off);
+      this.addQuad(p0,p1,p2,p3,[0,0],[1,0],[1,1],[0,1]);
+      this.addQuad(b3,b2,b1,b0,[0,0],[0.02,0],[0.02,0.02],[0,0.02]);
+      this.addQuad(p0,b0,b1,p1,[0,0],[0.02,0],[0.02,0.02],[0,0.02]);
+      this.addQuad(p1,b1,b2,p2,[0,0],[0.02,0],[0.02,0.02],[0,0.02]);
+      this.addQuad(p2,b2,b3,p3,[0,0],[0.02,0],[0.02,0.02],[0,0.02]);
+      this.addQuad(p3,b3,b0,p0,[0,0],[0.02,0],[0.02,0.02],[0,0.02]);
+    }
+    disc(center, r, thick, axis='+Y', segs=36) {
+      const [cx,cy,cz]=center, sgn=axis[0]==='+'?1:-1, ax=axis[1], ht=thick*0.5;
+      const nf=b2gl(ax==='Y'?[0,sgn,0]:(ax==='X'?[sgn,0,0]:[0,0,sgn])), nb=V3.mul(nf,-1);
+      const cf=this.addVert(b2gl([cx+(ax==='X'?sgn*ht:0),cy+(ax==='Y'?sgn*ht:0),cz+(ax==='Z'?sgn*ht:0)]),nf,[0.5,0.5]);
+      const cb=this.addVert(b2gl([cx-(ax==='X'?sgn*ht:0),cy-(ax==='Y'?sgn*ht:0),cz-(ax==='Z'?sgn*ht:0)]),nb,[0.5,0.5]);
+      const fr=[], br=[];
+      for (let i=0;i<=segs;i++){
+        const a=2*Math.PI*i/segs, ca=Math.cos(a), sa=Math.sin(a), uv=[0.5+0.49*ca,0.5+0.49*sa];
+        const pf=ax==='Y'?[cx+r*ca,cy+sgn*ht,cz+r*sa]:(ax==='X'?[cx+sgn*ht,cy+r*ca,cz+r*sa]:[cx+r*ca,cy+r*sa,cz+sgn*ht]);
+        const pb=ax==='Y'?[cx+r*ca,cy-sgn*ht,cz+r*sa]:(ax==='X'?[cx-sgn*ht,cy+r*ca,cz+r*sa]:[cx+r*ca,cy+r*sa,cz-sgn*ht]);
+        fr.push(this.addVert(b2gl(pf),nf,uv)); br.push(this.addVert(b2gl(pb),nb,uv));
+      }
+      for (let i=0;i<segs;i++) this.idx.push(cf,fr[i],fr[i+1], cb,br[i+1],br[i]);
+    }
+    buildGPU() {
+      const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+      const mkBuf = (loc, data, sz) => {
+        const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, sz, gl.FLOAT, false, 0, 0);
+      };
+      mkBuf(0, this.p, 3); mkBuf(1, this.n, 3); mkBuf(2, this.u, 2);
+      const bi = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bi);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(this.idx), gl.STATIC_DRAW);
+      gl.bindVertexArray(null);
+      let min=[1e9,1e9,1e9], max=[-1e9,-1e9,-1e9];
+      for (let i=0;i<this.p.length;i+=3) for (let k=0;k<3;k++){ if(this.p[i+k]<min[k])min[k]=this.p[i+k]; if(this.p[i+k]>max[k])max[k]=this.p[i+k]; }
+      const center = [(min[0]+max[0])*0.5, (min[1]+max[1])*0.5, (min[2]+max[2])*0.5];
+      return { vao, count: this.idx.length, min, max, center, tris: this.idx.length / 3 };
+    }
+  }
+
+  // =========================================================================
+  // 6. INTEGRATE ALL 3 SPECIALIST GEOMETRY MODULES + 11-DIGIT REALOEM DATA
+  // =========================================================================
+  const PARTS = [];
+  const OEM_MAP = (REALOEM_DB && REALOEM_DB.parts) ? REALOEM_DB.parts : {};
+  function addPart(name, group, matKey, label, oemFallback, descFallback, explodeB, engExplodeB, buildFn, stage=1) {
+    const mb = new MeshBuilder();
+    buildFn(mb);
+    const gpu = mb.buildGPU();
+    const info = OEM_MAP[name] || {};
+    PARTS.push({
+      name, group, matKey: MATS[matKey] ? matKey : 'matte_dark_grey',
+      label: info.label || label,
+      name_en: info.name_en || name,
+      oem: info.oem_number || oemFallback,
+      oem_group: info.oem_group || '',
+      spec: info.spec || '',
+      desc: info.desc || descFallback,
+      verified: !!info.verified,
+      source: info.source || 'BMW K1300R K43',
+      stage,
+      explode: b2gl(explodeB),
+      engExplode: b2gl(engExplodeB || explodeB),
+      gpu,
+      curOffset: [0,0,0],
+    });
+  }
+
+  /*__MOD_EXTERIOR_JS__*/
+  /*__MOD_ENGINE_JS__*/
+  /*__MOD_FRAME_EXHAUST_JS__*/
+
+  buildExteriorWeb(addPart, V3);
+  buildEngineWeb(addPart, V3);
+  buildFrameExhaustWeb(addPart, V3);
+
+  const floorMB = new MeshBuilder();
+  floorMB.addQuad([-2.8,-2.8,-0.004],[2.8,-2.8,-0.004],[2.8,2.8,-0.004],[-2.8,2.8,-0.004]);
+  const floorGPU = floorMB.buildGPU();
+
+  const totalTris = PARTS.reduce((s, p) => s + p.gpu.tris, 0);
+
+  // =========================================================================
+  // 7. STATE, I18N (ZH/EN), UI TABS, REALOEM CATALOG & INTERACTION
+  // =========================================================================
+  const I18N = {
+    zh: {
+      docTitle: 'BMW K1300R V2 精雕 3D 爆炸圖 × RealOEM 11 碼原廠料號',
+      hudTitle: 'BMW K1300R (K43) V2 精雕 3D 爆炸圖',
+      hudHint: '左鍵旋轉 · 滾輪／雙指縮放 · 右鍵平移 · 點擊任意零件顯示 BMW 11 碼原廠料號',
+      mobileToggle: '控制台 / 料號',
+      panelTitle: 'K1300R V2 爆炸圖系統',
+      panelSubtitle: '63 組精雕分件 · 20 件引擎拆解 · 11 碼 RealOEM',
+      btnReset: '重置',
+      tabCtrl: '爆炸圖控制',
+      tabOem: 'RealOEM 料號清冊',
+      secSystem: '檢視系統（可單獨進入 20 件引擎爆炸圖）',
+      modeFull: '整車總成 (63件)',
+      modeEngine: '55° 直列四缸 (20件)',
+      modeFront: '前懸吊 Duolever',
+      modeRear: '單搖臂 Paralever',
+      modeBody: '精雕碳纖殼＋側箱',
+      modeExhaust: '兄弟管＋鋁車架',
+      explodeLabel: '爆炸程度',
+      btnExplode: '▶ 一鍵炸開',
+      btnCollapse: '↺ 恢復組裝',
+      pannierTitle: 'BMW Sport 原廠雙側箱',
+      pannierOff: '已拆除（街車版）',
+      pannierOn: '已掛載（旅行版）',
+      btnPannierOff: '街車模式（拆箱）',
+      btnPannierOn: '旅行模式（裝箱）',
+      secCam: '快速視角',
+      camFrontRight: '右前 45°',
+      camRight: '右側兄弟管',
+      camLeft: '左側單搖臂',
+      camFront: '正前雙眼燈',
+      camRear: '車尾紅牌',
+      camTop: '油箱俯視',
+      optRotate: '自動 360° 旋轉展示',
+      optLights: '頭燈、LED 霧燈與紅尾燈',
+      optWireframe: '工程線框模式（拓撲檢視）',
+      secEnv: '展間光影環境',
+      envStudio: '冷光棚燈',
+      envWarm: '暖金展間',
+      envDark: '暗黑金油',
+      oemPlaceholder: '搜尋中文名、英文或 11 碼料號 (例: 23 00 / 離合器)...',
+      oemHint: '點選項目即高亮對應 3D 零件',
+      oemCount: (n, t) => `顯示 ${n} / ${t} 組零件`,
+      stats: (n, k) => `${n} 組獨立機構 · ${k}K 面`,
+      verified: '✓ RealOEM K43 驗證',
+      unverified: '圖號參考 / 選配',
+      copyOem: '複製料號',
+      copiedOem: '已複製 ✓',
+      groupPrefix: '圖組 ',
+      groups: { front:'前懸吊系統', rear:'單搖臂傳動', engine:'55° 直列四缸引擎', body:'精雕碳纖外觀', exhaust:'兄弟管與車架', pannier:'可拆雙側箱' },
+      modeLabels: { full:'整車總成 (63件)', engine:'55° 直列四缸 (20件)', front:'前懸吊 Duolever', rear:'單搖臂 Paralever', body:'精雕碳纖殼＋側箱', exhaust:'兄弟管＋鋁車架' },
+      stageEngine: (pct) => pct===0 ? '直列四缸引擎組裝狀態 (0%)' :
+        pct<28 ? `階段 1：空濾箱、高壓考耳與離合器／發電機外蓋分離 (${pct}%)` :
+        pct<55 ? `階段 2：46mm 節氣門、水幫浦與油底殼分離 (${pct}%)` :
+        pct<82 ? `階段 3：DOHC 雙凸輪軸、多片離合器碗公與銅線定子展開 (${pct}%)` :
+                 `階段 4：活塞連桿、鍛造曲軸與 6 速卡匣變速箱 12 齒輪全展開 (${pct}%)`,
+      stageFull: (pct) => pct===0 ? '整車組裝狀態 (0%)' :
+        pct<28 ? `階段 1：精雕油箱、碳纖下導流與雙側箱分離 (${pct}%)` :
+        pct<55 ? `階段 2：前後 10 輻旋風輪圈與煞車系統分離 (${pct}%)` :
+        pct<82 ? `階段 3：Duolever／Paralever 懸吊與兄弟管分離 (${pct}%)` :
+                 `階段 4：20 件 55° 直列四缸引擎內部機構全展開 (${pct}%)`,
+    },
+    en: {
+      docTitle: 'BMW K1300R V2 3D Exploded View × RealOEM 11-Digit Catalog',
+      hudTitle: 'BMW K1300R (K43) V2 3D Exploded View',
+      hudHint: 'Left-drag orbit · Scroll / pinch zoom · Right-drag pan · Click any part for 11-digit BMW OEM code',
+      mobileToggle: 'Controls / OEM',
+      panelTitle: 'K1300R V2 Exploded System',
+      panelSubtitle: '63 Sculpted Parts · 20-Part Engine · 11-Digit RealOEM',
+      btnReset: 'Reset',
+      tabCtrl: 'Explode Controls',
+      tabOem: 'RealOEM Catalog',
+      secSystem: 'Subsystems (including 20-part inline-4 engine)',
+      modeFull: 'Full Bike (63)',
+      modeEngine: '55° Inline-4 (20)',
+      modeFront: 'Duolever Front',
+      modeRear: 'Paralever Rear',
+      modeBody: 'Carbon Body & Cases',
+      modeExhaust: 'TBR Exhaust & Frame',
+      explodeLabel: 'Explode Amount',
+      btnExplode: '▶ Explode All',
+      btnCollapse: '↺ Assemble',
+      pannierTitle: 'BMW Sport Side Cases',
+      pannierOff: 'Detached (Street)',
+      pannierOn: 'Mounted (Touring)',
+      btnPannierOff: 'Street (No Cases)',
+      btnPannierOn: 'Touring (Cases On)',
+      secCam: 'Camera Presets',
+      camFrontRight: 'Front-R 45°',
+      camRight: 'Right (TBR)',
+      camLeft: 'Left (Shaft)',
+      camFront: 'Front Face',
+      camRear: 'Rear Plate',
+      camTop: 'Top Tank',
+      optRotate: 'Auto 360° Orbit',
+      optLights: 'Headlights, LED Fog & Tail',
+      optWireframe: 'Wireframe Topology Mode',
+      secEnv: 'Showroom Lighting',
+      envStudio: 'Cool Studio',
+      envWarm: 'Warm Gold',
+      envDark: 'Dark Gloss',
+      oemPlaceholder: 'Search part name or 11-digit OEM (e.g. 23 00 / Clutch)...',
+      oemHint: 'Click an item to highlight it in 3D',
+      oemCount: (n, t) => `Showing ${n} / ${t} parts`,
+      stats: (n, k) => `${n} Modular Parts · ${k}K Tris`,
+      verified: '✓ RealOEM K43 Verified',
+      unverified: 'Ref / Aftermarket',
+      copyOem: 'Copy OEM',
+      copiedOem: 'Copied ✓',
+      groupPrefix: 'Group ',
+      groups: { front:'Front Suspension', rear:'Paralever Drive', engine:'55° Inline-4 Engine', body:'Carbon Bodywork', exhaust:'Exhaust & Frame', pannier:'Sport Panniers' },
+      modeLabels: { full:'Full Bike (63)', engine:'55° Inline-4 (20)', front:'Duolever Front', rear:'Paralever Rear', body:'Carbon Body & Cases', exhaust:'TBR Exhaust & Frame' },
+      stageEngine: (pct) => pct===0 ? 'Inline-4 Engine Assembled (0%)' :
+        pct<28 ? `Stage 1: Airbox, stick coils & side covers (${pct}%)` :
+        pct<55 ? `Stage 2: 46mm throttle bodies, water pump & sump (${pct}%)` :
+        pct<82 ? `Stage 3: DOHC cams, clutch basket & copper stator (${pct}%)` :
+                 `Stage 4: Pistons, crankshaft & 6-speed gearbox gears (${pct}%)`,
+      stageFull: (pct) => pct===0 ? 'Full Vehicle Assembled (0%)' :
+        pct<28 ? `Stage 1: Tank, carbon belly pan & side cases (${pct}%)` :
+        pct<55 ? `Stage 2: 10-spoke wheels & brakes (${pct}%)` :
+        pct<82 ? `Stage 3: Duolever/Paralever suspension & TBR exhaust (${pct}%)` :
+                 `Stage 4: 20-part 55° inline-4 engine cutaway (${pct}%)`,
+    }
+  };
+
+  function detectLang() {
+    const qp = new URLSearchParams(window.location.search).get('lang');
+    if (qp === 'en' || qp === 'zh') return qp;
+    try {
+      const saved = localStorage.getItem('k1300r_lang');
+      if (saved === 'en' || saved === 'zh') return saved;
+    } catch (_) {}
+    return 'zh';
+  }
+
+  const state = {
+    lang: detectLang(),
+    mode: 'full', activeTab: 'ctrl',
+    explodeTarget: 0, explodeCur: 0, animExplode: 0,
+    panniersOn: false, pannierSlide: 1.0,
+    lightsOn: true, autoRotate: true, wireframe: false, envMode: 0,
+    selectedPart: null,
+    yaw: 0.78, pitch: 0.27, dist: 3.18,
+    targetYaw: 0.78, targetPitch: 0.27, targetDist: 3.18,
+    center: [0, 0.56, 0], targetCenter: [0, 0.56, 0],
+  };
+
+  function T() { return I18N[state.lang] || I18N.zh; }
+
+  const CAM_PRESETS = {
+    frontRight: { yaw: 0.78,  pitch: 0.26, dist: 3.18, c:[0.0,0.56,0.0] },
+    right:      { yaw: 1.57,  pitch: 0.14, dist: 3.05, c:[0.0,0.56,0.0] },
+    left:       { yaw: -1.57, pitch: 0.14, dist: 3.05, c:[0.0,0.56,0.0] },
+    front:      { yaw: 0.0,   pitch: 0.16, dist: 2.75, c:[0.1,0.58,0.0] },
+    rear:       { yaw: Math.PI, pitch: 0.20, dist: 2.75, c:[-0.2,0.58,0.0] },
+    top:        { yaw: 1.25,  pitch: 1.12, dist: 3.15, c:[0.0,0.56,0.0] },
+  };
+  const MODE_META = {
+    full:    { cam:{yaw:0.78, pitch:0.26, dist:3.18, c:[0.0,0.56,0.0]} },
+    engine:  { cam:{yaw:0.86, pitch:0.26, dist:1.85, c:[0.10,0.48,0.0]} },
+    front:   { cam:{yaw:0.65, pitch:0.22, dist:1.95, c:[0.56,0.48,0.0]} },
+    rear:    { cam:{yaw:-2.35,pitch:0.20, dist:1.95, c:[-0.60,0.42,0.0]} },
+    body:    { cam:{yaw:0.95, pitch:0.30, dist:3.05, c:[0.0,0.62,0.0]} },
+    exhaust: { cam:{yaw:1.85, pitch:0.22, dist:2.55, c:[-0.28,0.48,0.0]} },
+  };
+
+  function partVisible(p) {
+    if (p.group === 'pannier') {
+      if (state.mode !== 'full' && state.mode !== 'body') return false;
+      return state.pannierSlide < 0.98;
+    }
+    if (state.mode === 'full') return true;
+    return p.group === state.mode;
+  }
+
+  function showPartCard(p) {
+    const card = document.getElementById('partCard');
+    if (!p) { state.selectedPart = null; card.classList.add('hidden'); return; }
+    const t = T();
+    state.selectedPart = p.name;
+    document.getElementById('partOemNum').textContent = p.oem;
+    const vb = document.getElementById('partVerified');
+    if (p.verified) {
+      vb.textContent = t.verified;
+      vb.className = 'text-xs px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-medium';
+    } else {
+      vb.textContent = t.unverified;
+      vb.className = 'text-xs px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/40 font-medium';
+    }
+    document.getElementById('btnCopyOem').textContent = t.copyOem;
+    document.getElementById('partTitle').textContent = state.lang === 'en' ? p.name_en : p.label;
+    document.getElementById('partNameEn').textContent = state.lang === 'en' ? p.label : p.name_en;
+    const sp = document.getElementById('partSpec');
+    if (p.spec) { sp.textContent = p.spec; sp.classList.remove('hidden'); } else { sp.classList.add('hidden'); }
+    document.getElementById('partDesc').textContent = p.desc;
+    document.getElementById('partGroupTag').textContent = `${t.groups[p.group] || p.group}${p.oem_group ? ' · ' + t.groupPrefix + p.oem_group : ''}`;
+    document.getElementById('partSource').textContent = p.source;
+    card.classList.remove('hidden');
+    renderOemList();
+  }
+
+  document.getElementById('btnCopyOem').addEventListener('click', () => {
+    const txt = document.getElementById('partOemNum').textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(()=>{});
+    const b = document.getElementById('btnCopyOem');
+    b.textContent = T().copiedOem;
+    setTimeout(() => b.textContent = T().copyOem, 1200);
+  });
+
+  // Render Searchable 11-Digit RealOEM Catalog List
+  const oemSearch = document.getElementById('oemSearch');
+  const oemList = document.getElementById('oemList');
+  function renderOemList() {
+    const t = T();
+    const q = (oemSearch.value || '').trim().toLowerCase();
+    const filtered = PARTS.filter(p => !q ||
+      p.label.toLowerCase().includes(q) || p.name_en.toLowerCase().includes(q) ||
+      p.oem.toLowerCase().includes(q) || p.oem_group.toLowerCase().includes(q) || p.name.toLowerCase().includes(q)
+    );
+    document.getElementById('oemCount').textContent = t.oemCount(filtered.length, PARTS.length);
+    oemList.innerHTML = '';
+    for (const p of filtered) {
+      const row = document.createElement('button');
+      const sel = state.selectedPart === p.name;
+      const primaryName = state.lang === 'en' ? p.name_en : p.label;
+      const secondaryName = state.lang === 'en' ? p.label : p.name_en;
+      row.className = 'w-full text-left px-3 py-2 hover:bg-[#1e293b] transition flex flex-col gap-0.5 ' + (sel ? 'bg-[#0c4a6e] border-l-2 border-[#38bdf8]' : 'bg-[#131a26]');
+      row.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold text-[#f8fafc] truncate">${primaryName}</span>
+          <span class="text-[11px] font-mono shrink-0 ${p.verified ? 'text-[#38bdf8]' : 'text-[#cbd5e1]'}">${p.oem}</span>
+        </div>
+        <div class="flex items-center justify-between text-[11px] text-[#cbd5e1]">
+          <span class="truncate max-w-[68%]">${secondaryName}</span>
+          <span class="shrink-0">${t.groups[p.group] || p.group}</span>
+        </div>`;
+      row.addEventListener('click', () => {
+        if (p.group === 'pannier' && !state.panniersOn) { state.panniersOn = true; }
+        if (state.mode !== 'full' && p.group !== state.mode && !(state.mode==='body' && p.group==='pannier')) {
+          state.mode = p.group === 'engine' ? 'engine' : 'full';
+        }
+        if (p.group === 'engine' && state.explodeTarget < 0.35) {
+          state.explodeTarget = 0.85; document.getElementById('explodeSlider').value = 85;
+        }
+        state.autoRotate = false; document.getElementById('chkAutoRotate').checked = false;
+        const c = p.gpu.center, o = p.curOffset;
+        state.targetCenter = [c[0]+o[0], c[1]+o[1], c[2]+o[2]];
+        state.targetDist = p.group === 'engine' ? 1.55 : 2.35;
+        showPartCard(p);
+        updateUI();
+      });
+      oemList.appendChild(row);
+    }
+  }
+  oemSearch.addEventListener('input', renderOemList);
+
+  const explodeSlider = document.getElementById('explodeSlider');
+  const explodePct = document.getElementById('explodePct');
+  const stageLabel = document.getElementById('stageLabel');
+  const badgeMode = document.getElementById('badgeMode');
+  const pannierStatus = document.getElementById('pannierStatus');
+
+  function applyLang(lang) {
+    state.lang = (lang === 'en') ? 'en' : 'zh';
+    try { localStorage.setItem('k1300r_lang', state.lang); } catch (_) {}
+    const t = T();
+    document.documentElement.lang = state.lang === 'en' ? 'en' : 'zh-Hant';
+    document.title = t.docTitle;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (t[k] !== undefined) el.textContent = t[k];
+    });
+    oemSearch.placeholder = t.oemPlaceholder;
+    document.getElementById('btnCopyOem').textContent = t.copyOem;
+    document.getElementById('statsLabel').textContent = t.stats(PARTS.length, Math.round(totalTris/1000));
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      const active = btn.dataset.lang === state.lang;
+      btn.className = 'lang-btn text-xs px-2 py-1 rounded-md font-bold transition ' + (active ? 'bg-[#38bdf8] text-[#06131f]' : 'text-[#cbd5e1] hover:text-[#f8fafc]');
+    });
+    updateUI();
+    updateStageBar(state.explodeCur);
+    renderOemList();
+    if (state.selectedPart) {
+      const p = PARTS.find(x => x.name === state.selectedPart);
+      if (p) showPartCard(p);
+    }
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+  });
+
+  function updateUI() {
+    const t = T();
+    const isCtrl = state.activeTab === 'ctrl';
+    document.getElementById('paneCtrl').classList.toggle('hidden', !isCtrl);
+    document.getElementById('paneOem').classList.toggle('hidden', isCtrl);
+    document.getElementById('paneOem').classList.toggle('flex', !isCtrl);
+    document.getElementById('tabCtrl').className = 'text-xs py-1.5 rounded-md font-semibold transition ' + (isCtrl ? 'bg-[#38bdf8] text-[#06131f]' : 'text-[#cbd5e1] hover:text-[#f8fafc]');
+    document.getElementById('tabOem').className  = 'text-xs py-1.5 rounded-md font-semibold transition ' + (!isCtrl ? 'bg-[#38bdf8] text-[#06131f]' : 'text-[#cbd5e1] hover:text-[#f8fafc]');
+
+    document.querySelectorAll('.mode-btn').forEach(b => {
+      const a = b.dataset.mode === state.mode;
+      b.className = 'mode-btn text-xs py-2 px-2 rounded-lg border font-medium transition ' + (a
+        ? 'bg-[#38bdf8] text-[#06131f] border-[#38bdf8] font-bold shadow-sm'
+        : 'bg-[#1e293b] text-[#f8fafc] border-[#334155] hover:bg-[#334155]');
+    });
+    badgeMode.textContent = t.modeLabels[state.mode];
+    document.getElementById('btnPannierOff').className = 'text-xs py-1.5 rounded-lg border font-medium transition ' + (!state.panniersOn ? 'bg-[#38bdf8] text-[#06131f] border-[#38bdf8] font-bold' : 'bg-[#1e293b] text-[#f8fafc] border-[#334155]');
+    document.getElementById('btnPannierOn').className  = 'text-xs py-1.5 rounded-lg border font-medium transition ' + (state.panniersOn ? 'bg-[#38bdf8] text-[#06131f] border-[#38bdf8] font-bold' : 'bg-[#1e293b] text-[#f8fafc] border-[#334155]');
+    pannierStatus.textContent = state.panniersOn ? t.pannierOn : t.pannierOff;
+    document.querySelectorAll('.env-btn').forEach((b, i) => {
+      b.className = 'env-btn text-xs py-1.5 rounded-md border font-medium ' + (i===state.envMode ? 'bg-[#38bdf8] text-[#06131f] border-[#38bdf8] font-bold' : 'bg-[#1e293b] text-[#f8fafc] border-[#334155]');
+    });
+  }
+
+  function updateStageBar(val) {
+    const t = T();
+    const pct = Math.round(val * 100);
+    explodePct.textContent = `${pct}%`;
+    stageLabel.textContent = state.mode === 'engine' ? t.stageEngine(pct) : t.stageFull(pct);
+    const segs = [document.getElementById('seg1'),document.getElementById('seg2'),document.getElementById('seg3'),document.getElementById('seg4')];
+    const cols = ['bg-sky-400','bg-emerald-400','bg-amber-400','bg-rose-400'];
+    const dim  = ['bg-sky-400/25','bg-emerald-400/25','bg-amber-400/25','bg-rose-400/25'];
+    segs.forEach((el,i)=>{ el.className=`stage-bar-seg flex-1 ${i===0?'rounded-l-full':(i===3?'rounded-r-full':'')} ${val>=(i*0.25+0.02)?cols[i]:dim[i]}`; });
+  }
+
+  document.getElementById('tabCtrl').addEventListener('click', ()=>{ state.activeTab='ctrl'; updateUI(); });
+  document.getElementById('tabOem').addEventListener('click',  ()=>{ state.activeTab='oem'; updateUI(); renderOemList(); });
+  document.querySelectorAll('.mode-btn').forEach(b=>b.addEventListener('click',()=>{
+    state.mode = b.dataset.mode;
+    const cm = MODE_META[state.mode].cam;
+    state.targetYaw=cm.yaw; state.targetPitch=cm.pitch; state.targetDist=cm.dist; state.targetCenter=[...cm.c];
+    if (state.mode==='engine' && state.explodeTarget<0.25) { state.explodeTarget=0.88; explodeSlider.value=88; }
+    if (state.mode==='body') state.panniersOn = true;
+    updateUI();
+  }));
+  explodeSlider.addEventListener('input', e=>{ state.animExplode=0; state.explodeTarget=Number(e.target.value)/100; });
+  document.getElementById('btnPlayExplode').addEventListener('click', ()=>{ state.animExplode=1; });
+  document.getElementById('btnCollapse').addEventListener('click', ()=>{ state.animExplode=-1; });
+  document.getElementById('btnPannierOff').addEventListener('click', ()=>{ state.panniersOn=false; updateUI(); });
+  document.getElementById('btnPannierOn').addEventListener('click',  ()=>{ state.panniersOn=true; updateUI(); });
+  document.getElementById('chkAutoRotate').addEventListener('change', e=>{ state.autoRotate=e.target.checked; });
+  document.getElementById('chkLights').addEventListener('change', e=>{ state.lightsOn=e.target.checked; });
+  document.getElementById('chkWireframe').addEventListener('change', e=>{ state.wireframe=e.target.checked; });
+  document.querySelectorAll('.cam-btn').forEach(b=>b.addEventListener('click',()=>{
+    const p=CAM_PRESETS[b.dataset.cam]; state.targetYaw=p.yaw; state.targetPitch=p.pitch; state.targetDist=p.dist; state.targetCenter=[...p.c];
+  }));
+  document.querySelectorAll('.env-btn').forEach((b,i)=>b.addEventListener('click',()=>{ state.envMode=i; updateUI(); }));
+  document.getElementById('btnReset').addEventListener('click',()=>{
+    state.mode='full'; state.explodeTarget=0; explodeSlider.value=0; state.animExplode=0;
+    showPartCard(null);
+    const p=CAM_PRESETS.frontRight; state.targetYaw=p.yaw; state.targetPitch=p.pitch; state.targetDist=p.dist; state.targetCenter=[...p.c];
+    updateUI();
+  });
+  document.getElementById('closePartCard').addEventListener('click', ()=>showPartCard(null));
+  document.getElementById('mobileToggle').addEventListener('click', ()=>{
+    document.getElementById('sidePanel').classList.toggle('hidden');
+    document.getElementById('sidePanel').classList.toggle('flex');
+  });
+
+  // Pointer Orbit + Two-Finger Pinch Zoom + Click Raycasting
+  let dragMode=0, lastX=0, lastY=0, downX=0, downY=0, lastPinchDist=0;
+  const activePts = new Map();
+  let lastProj=mat4Identity(), lastView=mat4Identity(), lastEye=[0,1,3];
+  canvas.addEventListener('contextmenu', e=>e.preventDefault());
+  canvas.addEventListener('pointerdown', e=>{
+    canvas.setPointerCapture(e.pointerId);
+    activePts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (activePts.size === 2) {
+      const pts = [...activePts.values()];
+      lastPinchDist = Math.hypot(pts[0][0]-pts[1][0], pts[0][1]-pts[1][1]);
+      dragMode = 3;
+    } else if (activePts.size === 1) {
+      dragMode=(e.button===2||e.shiftKey)?2:1; lastX=downX=e.clientX; lastY=downY=e.clientY;
+    }
+    state.autoRotate=false; document.getElementById('chkAutoRotate').checked=false;
+  });
+  canvas.addEventListener('pointermove', e=>{
+    if (!activePts.has(e.pointerId)) return;
+    activePts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (activePts.size === 2) {
+      const pts = [...activePts.values()];
+      const pd = Math.hypot(pts[0][0]-pts[1][0], pts[0][1]-pts[1][1]);
+      if (lastPinchDist > 4) {
+        state.targetDist = Math.max(0.65, Math.min(7.5, state.targetDist * (lastPinchDist / Math.max(4, pd))));
+      }
+      lastPinchDist = pd;
+      return;
+    }
+    if (!dragMode || dragMode === 3) return;
+    const dx=e.clientX-lastX, dy=e.clientY-lastY; lastX=e.clientX; lastY=e.clientY;
+    if (dragMode===1) {
+      state.targetYaw -= dx*0.0085;
+      state.targetPitch = Math.max(-0.22, Math.min(1.42, state.targetPitch + dy*0.0075));
+    } else {
+      const right=[Math.cos(state.yaw),0,-Math.sin(state.yaw)], pan=state.dist*0.0014;
+      state.targetCenter[0]-=right[0]*dx*pan; state.targetCenter[2]-=right[2]*dx*pan; state.targetCenter[1]+=dy*pan;
+    }
+  });
+  const endPtr = e => {
+    const wasSingle = activePts.size === 1 && dragMode === 1;
+    activePts.delete(e.pointerId);
+    if (activePts.size < 2) lastPinchDist = 0;
+    if (activePts.size === 0) {
+      const moved=Math.hypot(e.clientX-downX, e.clientY-downY);
+      dragMode=0;
+      if (wasSingle && moved<6) pickPartAt(e.clientX, e.clientY);
+    }
+  };
+  canvas.addEventListener('pointerup', endPtr);
+  canvas.addEventListener('pointercancel', endPtr);
+  canvas.addEventListener('wheel', e=>{
+    e.preventDefault(); state.targetDist=Math.max(0.65, Math.min(7.5, state.targetDist*(1+e.deltaY*0.001)));
+  }, { passive: false });
+
+  function rayAABB(ro, rd, bmin, bmax) {
+    let tmin=-1e9, tmax=1e9;
+    for (let i=0;i<3;i++){
+      const inv=1/(Math.abs(rd[i])<1e-7?1e-7:rd[i]);
+      let t0=(bmin[i]-ro[i])*inv, t1=(bmax[i]-ro[i])*inv;
+      if(t0>t1)[t0,t1]=[t1,t0]; tmin=Math.max(tmin,t0); tmax=Math.min(tmax,t1);
+    }
+    return tmax>=Math.max(0,tmin)?tmin:-1;
+  }
+  function pickPartAt(clientX, clientY) {
+    const rect=canvas.getBoundingClientRect();
+    const nx=((clientX-rect.left)/rect.width)*2-1, ny=1-((clientY-rect.top)/rect.height)*2;
+    const invVP=mat4Invert(mat4Mul(lastProj, lastView));
+    const unproj=ndc=>{
+      const x=invVP[0]*ndc[0]+invVP[4]*ndc[1]+invVP[8]*ndc[2]+invVP[12];
+      const y=invVP[1]*ndc[0]+invVP[5]*ndc[1]+invVP[9]*ndc[2]+invVP[13];
+      const z=invVP[2]*ndc[0]+invVP[6]*ndc[1]+invVP[10]*ndc[2]+invVP[14];
+      const w=invVP[3]*ndc[0]+invVP[7]*ndc[1]+invVP[11]*ndc[2]+invVP[15];
+      return [x/w,y/w,z/w];
+    };
+    const rd=V3.norm(V3.sub(unproj([nx,ny,1]), unproj([nx,ny,-1])));
+    let best=null, bestT=1e9;
+    for (const p of PARTS) {
+      if (!partVisible(p)) continue;
+      const o=p.curOffset;
+      const t=rayAABB(lastEye, rd, [p.gpu.min[0]+o[0],p.gpu.min[1]+o[1],p.gpu.min[2]+o[2]], [p.gpu.max[0]+o[0],p.gpu.max[1]+o[1],p.gpu.max[2]+o[2]]);
+      if (t>0 && t<bestT) { bestT=t; best=p; }
+    }
+    showPartCard(best);
+  }
+
+  // =========================================================================
+  // 8. 60 FPS RENDER LOOP
+  // =========================================================================
+  function resize() {
+    const dpr=Math.min(window.devicePixelRatio||1, 2);
+    const w=Math.floor(canvas.clientWidth*dpr), h=Math.floor(canvas.clientHeight*dpr);
+    if (canvas.width!==w || canvas.height!==h) { canvas.width=w; canvas.height=h; }
+  }
+  let prevT = performance.now();
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(0.05, (now - prevT) / 1000); prevT = now;
+    resize();
+    if (state.autoRotate) state.targetYaw += dt * 0.32;
+    if (state.animExplode !== 0) {
+      state.explodeTarget = Math.max(0, Math.min(1, state.explodeTarget + state.animExplode * dt * 0.52));
+      explodeSlider.value = Math.round(state.explodeTarget * 100);
+      if (state.explodeTarget<=0 || state.explodeTarget>=1) state.animExplode = 0;
+    }
+    const k = 1 - Math.exp(-8.5 * dt);
+    state.explodeCur += (state.explodeTarget - state.explodeCur) * k;
+    state.yaw   += (state.targetYaw - state.yaw) * k;
+    state.pitch += (state.targetPitch - state.pitch) * k;
+    state.dist  += (state.targetDist - state.dist) * k;
+    for (let i=0;i<3;i++) state.center[i] += (state.targetCenter[i] - state.center[i]) * k;
+    state.pannierSlide += ((state.panniersOn ? 0 : 1) - state.pannierSlide) * (1 - Math.exp(-9.0 * dt));
+    updateStageBar(state.explodeCur);
+
+    const eye = [
+      state.center[0] + Math.cos(state.pitch)*Math.cos(state.yaw)*state.dist,
+      state.center[1] + Math.sin(state.pitch)*state.dist,
+      state.center[2] + Math.cos(state.pitch)*Math.sin(state.yaw)*state.dist,
+    ];
+    lastEye = eye;
+    lastProj = mat4Persp(42*Math.PI/180, Math.max(1, canvas.width)/Math.max(1, canvas.height), 0.01, 80.0);
+    lastView = mat4LookAt(eye, state.center, [0,1,0]);
+
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    const bg = state.envMode===1 ? [0.13,0.11,0.10,1] : state.envMode===2 ? [0.04,0.05,0.065,1] : [0.15,0.18,0.22,1];
+    gl.clearColor(bg[0], bg[1], bg[2], 1);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+    gl.useProgram(prog);
+    gl.uniformMatrix4fv(U.uProj, false, lastProj);
+    gl.uniformMatrix4fv(U.uView, false, lastView);
+    gl.uniform3fv(U.uCamPos, eye);
+    gl.uniform1i(U.uEnvMode, state.envMode);
+    gl.uniform1i(U.uWireframe, state.wireframe ? 1 : 0);
+
+    if (state.mode !== 'engine' && !state.wireframe) {
+      gl.uniformMatrix4fv(U.uModel, false, mat4Identity());
+      gl.uniform3fv(U.uBaseColor, state.envMode===2 ? [0.025,0.03,0.04] : [0.08,0.095,0.115]);
+      gl.uniform1f(U.uMetallic, 0.08); gl.uniform1f(U.uRoughness, 0.30); gl.uniform1f(U.uClearcoat, 0.35);
+      gl.uniform1f(U.uAlpha, 0.92); gl.uniform3fv(U.uEmissive, [0,0,0]); gl.uniform1f(U.uHighlight, 0); gl.uniform1i(U.uUseTex, 0);
+      gl.bindVertexArray(floorGPU.vao);
+      gl.drawElements(gl.TRIANGLES, floorGPU.count, gl.UNSIGNED_INT, 0);
+    }
+
+    const ordered = PARTS.filter(partVisible).sort((a,b) => (MATS[b.matKey].a - MATS[a.matKey].a));
+    for (const p of ordered) {
+      const mat = MATS[p.matKey];
+      const baseVec = (state.mode === 'engine') ? p.engExplode : p.explode;
+      const stStart = (p.stage - 1) * 0.12;
+      const stVal = Math.max(0, Math.min(1, (state.explodeCur - stStart) / (1.0 - stStart)));
+      const ease = stVal * stVal * (3 - 2 * stVal);
+      let ox = baseVec[0]*ease, oy = baseVec[1]*ease, oz = baseVec[2]*ease;
+      if (p.group === 'pannier' && state.pannierSlide > 0.002) {
+        const sgnZ = p.name.includes('Right') ? 1 : -1;
+        oz += sgnZ * state.pannierSlide * 0.65; oy += state.pannierSlide * 0.14;
+      }
+      p.curOffset = [ox, oy, oz];
+
+      gl.uniformMatrix4fv(U.uModel, false, mat4Translate(ox, oy, oz));
+      gl.uniform3fv(U.uBaseColor, mat.c);
+      gl.uniform1f(U.uMetallic, mat.m);
+      gl.uniform1f(U.uRoughness, mat.r);
+      gl.uniform1f(U.uClearcoat, mat.cc || 0);
+      gl.uniform1f(U.uAlpha, p.group==='pannier' ? mat.a*(1-state.pannierSlide) : mat.a);
+      gl.uniform3fv(U.uEmissive, mat.em ? (state.lightsOn ? mat.em : (mat.emOff||[0,0,0])) : [0,0,0]);
+      gl.uniform1f(U.uHighlight, state.selectedPart === p.name ? 1.0 : 0.0);
+
+      if (mat.tex) {
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, mat.tex);
+        gl.uniform1i(U.uTex, 0); gl.uniform1i(U.uUseTex, 1); gl.uniform2fv(U.uUVScale, mat.uv || [1,1]);
+      } else {
+        gl.uniform1i(U.uUseTex, 0);
+      }
+      gl.bindVertexArray(p.gpu.vao);
+      gl.drawElements(state.wireframe ? gl.LINES : gl.TRIANGLES, p.gpu.count, gl.UNSIGNED_INT, 0);
+    }
+  }
+
+  applyLang(state.lang);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
